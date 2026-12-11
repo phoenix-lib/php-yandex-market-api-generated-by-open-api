@@ -62,9 +62,9 @@ class BusinessOrderDeliveryDTO implements ModelInterface, ArrayAccess, \JsonSeri
         'service_name' => 'string',
         'delivery_service_id' => 'int',
         'delivery_partner_type' => '\OpenAPI\Client\Model\OrderDeliveryPartnerType',
-        'dates' => '\OpenAPI\Client\Model\BusinessOrderDeliveryDatesDTO',
         'warehouse_id' => 'string',
         'dispatch_type' => '\OpenAPI\Client\Model\OrderDeliveryDispatchType',
+        'dates' => '\OpenAPI\Client\Model\BusinessOrderDeliveryDatesDTO',
         'shipment' => '\OpenAPI\Client\Model\BusinessOrderShipmentDTO',
         'courier' => '\OpenAPI\Client\Model\BusinessOrderCourierDeliveryDTO',
         'pickup' => '\OpenAPI\Client\Model\BusinessOrderPickupDeliveryDTO',
@@ -89,9 +89,9 @@ class BusinessOrderDeliveryDTO implements ModelInterface, ArrayAccess, \JsonSeri
         'service_name' => null,
         'delivery_service_id' => 'int64',
         'delivery_partner_type' => null,
-        'dates' => null,
         'warehouse_id' => null,
         'dispatch_type' => null,
+        'dates' => null,
         'shipment' => null,
         'courier' => null,
         'pickup' => null,
@@ -114,9 +114,9 @@ class BusinessOrderDeliveryDTO implements ModelInterface, ArrayAccess, \JsonSeri
         'service_name' => false,
         'delivery_service_id' => false,
         'delivery_partner_type' => false,
-        'dates' => false,
         'warehouse_id' => false,
         'dispatch_type' => false,
+        'dates' => false,
         'shipment' => false,
         'courier' => false,
         'pickup' => false,
@@ -219,9 +219,9 @@ class BusinessOrderDeliveryDTO implements ModelInterface, ArrayAccess, \JsonSeri
         'service_name' => 'serviceName',
         'delivery_service_id' => 'deliveryServiceId',
         'delivery_partner_type' => 'deliveryPartnerType',
-        'dates' => 'dates',
         'warehouse_id' => 'warehouseId',
         'dispatch_type' => 'dispatchType',
+        'dates' => 'dates',
         'shipment' => 'shipment',
         'courier' => 'courier',
         'pickup' => 'pickup',
@@ -244,9 +244,9 @@ class BusinessOrderDeliveryDTO implements ModelInterface, ArrayAccess, \JsonSeri
         'service_name' => 'setServiceName',
         'delivery_service_id' => 'setDeliveryServiceId',
         'delivery_partner_type' => 'setDeliveryPartnerType',
-        'dates' => 'setDates',
         'warehouse_id' => 'setWarehouseId',
         'dispatch_type' => 'setDispatchType',
+        'dates' => 'setDates',
         'shipment' => 'setShipment',
         'courier' => 'setCourier',
         'pickup' => 'setPickup',
@@ -269,9 +269,9 @@ class BusinessOrderDeliveryDTO implements ModelInterface, ArrayAccess, \JsonSeri
         'service_name' => 'getServiceName',
         'delivery_service_id' => 'getDeliveryServiceId',
         'delivery_partner_type' => 'getDeliveryPartnerType',
-        'dates' => 'getDates',
         'warehouse_id' => 'getWarehouseId',
         'dispatch_type' => 'getDispatchType',
+        'dates' => 'getDates',
         'shipment' => 'getShipment',
         'courier' => 'getCourier',
         'pickup' => 'getPickup',
@@ -345,9 +345,9 @@ class BusinessOrderDeliveryDTO implements ModelInterface, ArrayAccess, \JsonSeri
         $this->setIfExists('service_name', $data ?? [], null);
         $this->setIfExists('delivery_service_id', $data ?? [], null);
         $this->setIfExists('delivery_partner_type', $data ?? [], null);
-        $this->setIfExists('dates', $data ?? [], null);
         $this->setIfExists('warehouse_id', $data ?? [], null);
         $this->setIfExists('dispatch_type', $data ?? [], null);
+        $this->setIfExists('dates', $data ?? [], null);
         $this->setIfExists('shipment', $data ?? [], null);
         $this->setIfExists('courier', $data ?? [], null);
         $this->setIfExists('pickup', $data ?? [], null);
@@ -398,9 +398,6 @@ class BusinessOrderDeliveryDTO implements ModelInterface, ArrayAccess, \JsonSeri
         }
         if ($this->container['delivery_partner_type'] === null) {
             $invalidProperties[] = "'delivery_partner_type' can't be null";
-        }
-        if ($this->container['dates'] === null) {
-            $invalidProperties[] = "'dates' can't be null";
         }
         if (!is_null($this->container['boxes_layout']) && (count($this->container['boxes_layout']) < 1)) {
             $invalidProperties[] = "invalid value for 'boxes_layout', number of items must be greater than or equal to 1.";
@@ -534,33 +531,6 @@ class BusinessOrderDeliveryDTO implements ModelInterface, ArrayAccess, \JsonSeri
     }
 
     /**
-     * Gets dates
-     *
-     * @return \OpenAPI\Client\Model\BusinessOrderDeliveryDatesDTO
-     */
-    public function getDates()
-    {
-        return $this->container['dates'];
-    }
-
-    /**
-     * Sets dates
-     *
-     * @param \OpenAPI\Client\Model\BusinessOrderDeliveryDatesDTO $dates dates
-     *
-     * @return self
-     */
-    public function setDates($dates)
-    {
-        if (is_null($dates)) {
-            throw new \InvalidArgumentException('non-nullable dates cannot be null');
-        }
-        $this->container['dates'] = $dates;
-
-        return $this;
-    }
-
-    /**
      * Gets warehouse_id
      *
      * @return string|null
@@ -610,6 +580,33 @@ class BusinessOrderDeliveryDTO implements ModelInterface, ArrayAccess, \JsonSeri
             throw new \InvalidArgumentException('non-nullable dispatch_type cannot be null');
         }
         $this->container['dispatch_type'] = $dispatch_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets dates
+     *
+     * @return \OpenAPI\Client\Model\BusinessOrderDeliveryDatesDTO|null
+     */
+    public function getDates()
+    {
+        return $this->container['dates'];
+    }
+
+    /**
+     * Sets dates
+     *
+     * @param \OpenAPI\Client\Model\BusinessOrderDeliveryDatesDTO|null $dates dates
+     *
+     * @return self
+     */
+    public function setDates($dates)
+    {
+        if (is_null($dates)) {
+            throw new \InvalidArgumentException('non-nullable dates cannot be null');
+        }
+        $this->container['dates'] = $dates;
 
         return $this;
     }

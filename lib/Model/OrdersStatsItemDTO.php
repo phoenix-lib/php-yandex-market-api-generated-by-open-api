@@ -35,7 +35,7 @@ use \OpenAPI\Client\ObjectSerializer;
  * OrdersStatsItemDTO Class Doc Comment
  *
  * @category Class
- * @description Список товаров в заказе после возможных изменений.  В ходе обработки заказа Маркет может удалить из него единицы товаров — при проблемах на складе или по инициативе пользователя.  * Если из заказа удалены все единицы товара, его не будет в списке &#x60;items&#x60; — только в списке &#x60;initialItems&#x60;.  * Если в заказе осталась хотя бы одна единица товара, он будет и в списке &#x60;items&#x60; (с уменьшенным количеством единиц &#x60;count&#x60;), и в списке &#x60;initialItems&#x60; (с первоначальным количеством единиц &#x60;initialCount&#x60;).
+ * @description Список товаров в заказе после возможных изменений.  Услуги установки, сборки и утилизации по модели DBS возвращаются отдельными позициями. Позицию услуги можно отличить от товара по наличию &#x60;shopServiceType&#x60;; ее &#x60;offerName&#x60; — &#x60;Установка&#x60;, &#x60;Сборка&#x60; или &#x60;Утилизация&#x60;. У одного товара может быть несколько позиций услуг.  Значения &#x60;marketSku&#x60; и &#x60;shopSku&#x60; позиции услуги совпадают со значениями товара, для которого она заказана. При подсчете количества товаров исключайте позиции с &#x60;shopServiceType&#x60;.  Отмена услуг отражается по тем же правилам, что и удаление товаров: при частичной отмене позиция есть в &#x60;items&#x60; с уменьшенным &#x60;count&#x60; и в &#x60;initialItems&#x60; с первоначальным &#x60;initialCount&#x60;, при полной — только в &#x60;initialItems&#x60;.  В ходе обработки заказа Маркет может удалить из него единицы товаров — при проблемах на складе или по инициативе пользователя.  * Если из заказа удалены все единицы товара, его не будет в списке &#x60;items&#x60; — только в списке &#x60;initialItems&#x60;.  * Если в заказе осталась хотя бы одна единица товара, он будет и в списке &#x60;items&#x60; (с уменьшенным количеством единиц &#x60;count&#x60;), и в списке &#x60;initialItems&#x60; (с первоначальным количеством единиц &#x60;initialCount&#x60;).
  * @package  OpenAPI\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -59,8 +59,10 @@ class OrdersStatsItemDTO implements ModelInterface, ArrayAccess, \JsonSerializab
       */
     protected static $openAPITypes = [
         'offer_name' => 'string',
+        'shop_service_type' => '\OpenAPI\Client\Model\OrdersStatsShopServiceType',
         'market_sku' => 'int',
         'shop_sku' => 'string',
+        'order_type' => '\OpenAPI\Client\Model\OrdersStatsOrderType',
         'count' => 'int',
         'prices' => '\OpenAPI\Client\Model\OrdersStatsPriceDTO[]',
         'warehouse' => '\OpenAPI\Client\Model\OrdersStatsWarehouseDTO',
@@ -81,8 +83,10 @@ class OrdersStatsItemDTO implements ModelInterface, ArrayAccess, \JsonSerializab
       */
     protected static $openAPIFormats = [
         'offer_name' => null,
+        'shop_service_type' => null,
         'market_sku' => 'int64',
         'shop_sku' => null,
+        'order_type' => null,
         'count' => 'int32',
         'prices' => null,
         'warehouse' => null,
@@ -101,8 +105,10 @@ class OrdersStatsItemDTO implements ModelInterface, ArrayAccess, \JsonSerializab
       */
     protected static array $openAPINullables = [
         'offer_name' => false,
+        'shop_service_type' => false,
         'market_sku' => false,
         'shop_sku' => false,
+        'order_type' => false,
         'count' => false,
         'prices' => true,
         'warehouse' => false,
@@ -201,8 +207,10 @@ class OrdersStatsItemDTO implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $attributeMap = [
         'offer_name' => 'offerName',
+        'shop_service_type' => 'shopServiceType',
         'market_sku' => 'marketSku',
         'shop_sku' => 'shopSku',
+        'order_type' => 'orderType',
         'count' => 'count',
         'prices' => 'prices',
         'warehouse' => 'warehouse',
@@ -221,8 +229,10 @@ class OrdersStatsItemDTO implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $setters = [
         'offer_name' => 'setOfferName',
+        'shop_service_type' => 'setShopServiceType',
         'market_sku' => 'setMarketSku',
         'shop_sku' => 'setShopSku',
+        'order_type' => 'setOrderType',
         'count' => 'setCount',
         'prices' => 'setPrices',
         'warehouse' => 'setWarehouse',
@@ -241,8 +251,10 @@ class OrdersStatsItemDTO implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $getters = [
         'offer_name' => 'getOfferName',
+        'shop_service_type' => 'getShopServiceType',
         'market_sku' => 'getMarketSku',
         'shop_sku' => 'getShopSku',
+        'order_type' => 'getOrderType',
         'count' => 'getCount',
         'prices' => 'getPrices',
         'warehouse' => 'getWarehouse',
@@ -312,8 +324,10 @@ class OrdersStatsItemDTO implements ModelInterface, ArrayAccess, \JsonSerializab
     public function __construct(?array $data = null)
     {
         $this->setIfExists('offer_name', $data ?? [], null);
+        $this->setIfExists('shop_service_type', $data ?? [], null);
         $this->setIfExists('market_sku', $data ?? [], null);
         $this->setIfExists('shop_sku', $data ?? [], null);
+        $this->setIfExists('order_type', $data ?? [], null);
         $this->setIfExists('count', $data ?? [], null);
         $this->setIfExists('prices', $data ?? [], null);
         $this->setIfExists('warehouse', $data ?? [], null);
@@ -416,7 +430,7 @@ class OrdersStatsItemDTO implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets offer_name
      *
-     * @param string|null $offer_name Название товара.
+     * @param string|null $offer_name Название товара или услуги магазина.
      *
      * @return self
      */
@@ -426,6 +440,33 @@ class OrdersStatsItemDTO implements ModelInterface, ArrayAccess, \JsonSerializab
             throw new \InvalidArgumentException('non-nullable offer_name cannot be null');
         }
         $this->container['offer_name'] = $offer_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets shop_service_type
+     *
+     * @return \OpenAPI\Client\Model\OrdersStatsShopServiceType|null
+     */
+    public function getShopServiceType()
+    {
+        return $this->container['shop_service_type'];
+    }
+
+    /**
+     * Sets shop_service_type
+     *
+     * @param \OpenAPI\Client\Model\OrdersStatsShopServiceType|null $shop_service_type shop_service_type
+     *
+     * @return self
+     */
+    public function setShopServiceType($shop_service_type)
+    {
+        if (is_null($shop_service_type)) {
+            throw new \InvalidArgumentException('non-nullable shop_service_type cannot be null');
+        }
+        $this->container['shop_service_type'] = $shop_service_type;
 
         return $this;
     }
@@ -500,6 +541,33 @@ class OrdersStatsItemDTO implements ModelInterface, ArrayAccess, \JsonSerializab
     }
 
     /**
+     * Gets order_type
+     *
+     * @return \OpenAPI\Client\Model\OrdersStatsOrderType|null
+     */
+    public function getOrderType()
+    {
+        return $this->container['order_type'];
+    }
+
+    /**
+     * Sets order_type
+     *
+     * @param \OpenAPI\Client\Model\OrdersStatsOrderType|null $order_type order_type
+     *
+     * @return self
+     */
+    public function setOrderType($order_type)
+    {
+        if (is_null($order_type)) {
+            throw new \InvalidArgumentException('non-nullable order_type cannot be null');
+        }
+        $this->container['order_type'] = $order_type;
+
+        return $this;
+    }
+
+    /**
      * Gets count
      *
      * @return int|null
@@ -512,7 +580,7 @@ class OrdersStatsItemDTO implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets count
      *
-     * @param int|null $count Количество единиц товара с учетом удаленных единиц.  Если из заказа удалены все единицы товара, он попадет только в список `initialItems`.
+     * @param int|null $count Количество единиц товара или услуги магазина с учетом удаленных или отмененных единиц.  Если из заказа удалены все единицы товара или полностью отменена услуга, позиция попадет только в список `initialItems`.
      *
      * @return self
      */
@@ -539,7 +607,7 @@ class OrdersStatsItemDTO implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets prices
      *
-     * @param \OpenAPI\Client\Model\OrdersStatsPriceDTO[]|null $prices Цена или скидки на товар.
+     * @param \OpenAPI\Client\Model\OrdersStatsPriceDTO[]|null $prices Цена или скидки на товар или услугу магазина.
      *
      * @return self
      */
@@ -683,7 +751,7 @@ class OrdersStatsItemDTO implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets initial_count
      *
-     * @param int|null $initial_count Первоначальное количество единиц товара.
+     * @param int|null $initial_count Первоначальное количество единиц товара или услуги магазина.
      *
      * @return self
      */
