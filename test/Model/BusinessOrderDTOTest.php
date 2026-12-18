@@ -89,15 +89,6 @@ class BusinessOrderDTOTest extends TestCase
     }
 
     /**
-     * Test attribute "campaign_id"
-     */
-    public function testPropertyCampaignId()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "status"
      */
     public function testPropertyStatus()
@@ -164,6 +155,15 @@ class BusinessOrderDTOTest extends TestCase
      * Test attribute "delivery"
      */
     public function testPropertyDelivery()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "campaign_id"
+     */
+    public function testPropertyCampaignId()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

@@ -35,7 +35,7 @@ use \OpenAPI\Client\ObjectSerializer;
  * OfferParamDTO Class Doc Comment
  *
  * @category Class
- * @description Параметры товара.  Если у товара несколько значений одного параметра, передайте их с одним и тем же &#x60;name&#x60;, но разными &#x60;value&#x60;.  {% cut \&quot;Пример\&quot; %}  &#x60;&#x60;&#x60;json translate&#x3D;no \&quot;params\&quot;: [   {     \&quot;name\&quot;: \&quot;Цвет для фильтра\&quot;,     \&quot;value\&quot;: \&quot;Зеленый\&quot;   },   {     \&quot;name\&quot;: \&quot;Цвет для фильтра\&quot;,     \&quot;value\&quot;: \&quot;Желтый\&quot;   } ] &#x60;&#x60;&#x60;  {% endcut %}
+ * @description Параметры товара.  Если у товара несколько значений одного параметра, передайте их с одним и тем же &#x60;name&#x60;, но разными &#x60;value&#x60;.  {% cut \&quot;Пример\&quot; %}  ~~~json translate&#x3D;no \&quot;params\&quot;: [   {     \&quot;name\&quot;: \&quot;Цвет для фильтра\&quot;,     \&quot;value\&quot;: \&quot;Зеленый\&quot;   },   {     \&quot;name\&quot;: \&quot;Цвет для фильтра\&quot;,     \&quot;value\&quot;: \&quot;Желтый\&quot;   } ] ~~~  {% endcut %}
  * @package  OpenAPI\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech

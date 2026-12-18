@@ -354,7 +354,7 @@ class OfferDefaultPriceDTO implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets minimum_for_bestseller
      *
-     * @param float|null $minimum_for_bestseller Минимальная цена товара для попадания в акцию «Бестселлеры Маркета». Подробнее об этом способе участия читайте [в Справке Маркета для продавцов](https://yandex.ru/support/marketplace/ru/marketing/promos/market/bestsellers#minimum).  Передается в методе [POST v2/businesses/{businessId}/offer-prices/updates](../../reference/prices/updateBusinessPrices.md).
+     * @param float|null $minimum_for_bestseller Минимальная цена товара для попадания в акцию «Бестселлеры Маркета». Подробнее об этом способе участия читайте [в Справке Маркета для продавцов](https://yandex.ru/support/marketplace/ru/marketing/promos/market/bestsellers#minimum).  Чтобы установить минимум, передайте `price.minimumForBestseller` вместе с общей ценой товара методом [POST v3/businesses/{businessId}/offer-prices/update](../../reference/prices/updateOfferPrices.md).
      *
      * @return self
      */
@@ -389,7 +389,7 @@ class OfferDefaultPriceDTO implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets excluded_from_bestsellers
      *
-     * @param bool|null $excluded_from_bestsellers Признак того, что товар не попадает в акцию «Бестселлеры Маркета». Подробнее об акции читайте [в Справке Маркета для продавцов](https://yandex.ru/support2/marketplace/ru/marketing/promos/market/bestsellers).  Если значение `true`, в методе [POST v2/businesses/{businessId}/offer-prices/updates](../../reference/prices/updateBusinessPrices.md) параметр `minimumForBestseller` игнорируется.
+     * @param bool|null $excluded_from_bestsellers Признак того, что товар не попадает в акцию «Бестселлеры Маркета». Подробнее об акции читайте [в Справке Маркета для продавцов](https://yandex.ru/support2/marketplace/ru/marketing/promos/market/bestsellers).  Если значение `true`, в ответе этого метода поле `minimumForBestseller` отсутствует, даже если вы передали минимальную цену для товара.
      *
      * @return self
      */

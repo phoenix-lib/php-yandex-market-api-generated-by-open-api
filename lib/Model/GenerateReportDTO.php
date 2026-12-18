@@ -285,6 +285,18 @@ class GenerateReportDTO implements ModelInterface, ArrayAccess, \JsonSerializabl
         if ($this->container['report_id'] === null) {
             $invalidProperties[] = "'report_id' can't be null";
         }
+        if ((mb_strlen($this->container['report_id']) > 255)) {
+            $invalidProperties[] = "invalid value for 'report_id', the character length must be smaller than or equal to 255.";
+        }
+
+        if ((mb_strlen($this->container['report_id']) < 1)) {
+            $invalidProperties[] = "invalid value for 'report_id', the character length must be bigger than or equal to 1.";
+        }
+
+        if (!preg_match("/^[A-Za-z0-9_-]+$/", $this->container['report_id'])) {
+            $invalidProperties[] = "invalid value for 'report_id', must be conform to the pattern /^[A-Za-z0-9_-]+$/.";
+        }
+
         if ($this->container['estimated_generation_time'] === null) {
             $invalidProperties[] = "'estimated_generation_time' can't be null";
         }
@@ -316,7 +328,7 @@ class GenerateReportDTO implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets report_id
      *
-     * @param string $report_id Идентификатор, который понадобится для отслеживания статуса генерации и получения готового отчета или документа.
+     * @param string $report_id Идентификатор отчета или документа, полученный после запуска генерации.
      *
      * @return self
      */
@@ -325,6 +337,16 @@ class GenerateReportDTO implements ModelInterface, ArrayAccess, \JsonSerializabl
         if (is_null($report_id)) {
             throw new \InvalidArgumentException('non-nullable report_id cannot be null');
         }
+        if ((mb_strlen($report_id) > 255)) {
+            throw new \InvalidArgumentException('invalid length for $report_id when calling GenerateReportDTO., must be smaller than or equal to 255.');
+        }
+        if ((mb_strlen($report_id) < 1)) {
+            throw new \InvalidArgumentException('invalid length for $report_id when calling GenerateReportDTO., must be bigger than or equal to 1.');
+        }
+        if ((!preg_match("/^[A-Za-z0-9_-]+$/", ObjectSerializer::toString($report_id)))) {
+            throw new \InvalidArgumentException("invalid value for \$report_id when calling GenerateReportDTO., must conform to the pattern /^[A-Za-z0-9_-]+$/.");
+        }
+
         $this->container['report_id'] = $report_id;
 
         return $this;
