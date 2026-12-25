@@ -59,8 +59,6 @@ class GenerateUnitedNettingReportRequest implements ModelInterface, ArrayAccess,
       */
     protected static $openAPITypes = [
         'business_id' => 'int',
-        'date_time_from' => '\DateTime',
-        'date_time_to' => '\DateTime',
         'date_from' => '\DateTime',
         'date_to' => '\DateTime',
         'bank_order_id' => 'int',
@@ -80,8 +78,6 @@ class GenerateUnitedNettingReportRequest implements ModelInterface, ArrayAccess,
       */
     protected static $openAPIFormats = [
         'business_id' => 'int64',
-        'date_time_from' => 'date-time',
-        'date_time_to' => 'date-time',
         'date_from' => 'date',
         'date_to' => 'date',
         'bank_order_id' => 'int64',
@@ -99,8 +95,6 @@ class GenerateUnitedNettingReportRequest implements ModelInterface, ArrayAccess,
       */
     protected static array $openAPINullables = [
         'business_id' => false,
-        'date_time_from' => false,
-        'date_time_to' => false,
         'date_from' => false,
         'date_to' => false,
         'bank_order_id' => false,
@@ -198,8 +192,6 @@ class GenerateUnitedNettingReportRequest implements ModelInterface, ArrayAccess,
      */
     protected static $attributeMap = [
         'business_id' => 'businessId',
-        'date_time_from' => 'dateTimeFrom',
-        'date_time_to' => 'dateTimeTo',
         'date_from' => 'dateFrom',
         'date_to' => 'dateTo',
         'bank_order_id' => 'bankOrderId',
@@ -217,8 +209,6 @@ class GenerateUnitedNettingReportRequest implements ModelInterface, ArrayAccess,
      */
     protected static $setters = [
         'business_id' => 'setBusinessId',
-        'date_time_from' => 'setDateTimeFrom',
-        'date_time_to' => 'setDateTimeTo',
         'date_from' => 'setDateFrom',
         'date_to' => 'setDateTo',
         'bank_order_id' => 'setBankOrderId',
@@ -236,8 +226,6 @@ class GenerateUnitedNettingReportRequest implements ModelInterface, ArrayAccess,
      */
     protected static $getters = [
         'business_id' => 'getBusinessId',
-        'date_time_from' => 'getDateTimeFrom',
-        'date_time_to' => 'getDateTimeTo',
         'date_from' => 'getDateFrom',
         'date_to' => 'getDateTo',
         'bank_order_id' => 'getBankOrderId',
@@ -306,8 +294,6 @@ class GenerateUnitedNettingReportRequest implements ModelInterface, ArrayAccess,
     public function __construct(?array $data = null)
     {
         $this->setIfExists('business_id', $data ?? [], null);
-        $this->setIfExists('date_time_from', $data ?? [], null);
-        $this->setIfExists('date_time_to', $data ?? [], null);
         $this->setIfExists('date_from', $data ?? [], null);
         $this->setIfExists('date_to', $data ?? [], null);
         $this->setIfExists('bank_order_id', $data ?? [], null);
@@ -407,64 +393,6 @@ class GenerateUnitedNettingReportRequest implements ModelInterface, ArrayAccess,
         }
 
         $this->container['business_id'] = $business_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets date_time_from
-     *
-     * @return \DateTime|null
-     * @deprecated
-     */
-    public function getDateTimeFrom()
-    {
-        return $this->container['date_time_from'];
-    }
-
-    /**
-     * Sets date_time_from
-     *
-     * @param \DateTime|null $date_time_from Начало периода, включительно.
-     *
-     * @return self
-     * @deprecated
-     */
-    public function setDateTimeFrom($date_time_from)
-    {
-        if (is_null($date_time_from)) {
-            throw new \InvalidArgumentException('non-nullable date_time_from cannot be null');
-        }
-        $this->container['date_time_from'] = $date_time_from;
-
-        return $this;
-    }
-
-    /**
-     * Gets date_time_to
-     *
-     * @return \DateTime|null
-     * @deprecated
-     */
-    public function getDateTimeTo()
-    {
-        return $this->container['date_time_to'];
-    }
-
-    /**
-     * Sets date_time_to
-     *
-     * @param \DateTime|null $date_time_to Конец периода, включительно. Максимальный период — 3 месяца.
-     *
-     * @return self
-     * @deprecated
-     */
-    public function setDateTimeTo($date_time_to)
-    {
-        if (is_null($date_time_to)) {
-            throw new \InvalidArgumentException('non-nullable date_time_to cannot be null');
-        }
-        $this->container['date_time_to'] = $date_time_to;
 
         return $this;
     }

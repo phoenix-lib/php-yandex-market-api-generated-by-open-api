@@ -61,8 +61,7 @@ class TariffDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'type' => '\OpenAPI\Client\Model\TariffType',
         'amount' => 'float',
         'currency' => '\OpenAPI\Client\Model\CurrencyType',
-        'parameters' => '\OpenAPI\Client\Model\TariffParameterDTO[]',
-        'percent' => 'float'
+        'parameters' => '\OpenAPI\Client\Model\TariffParameterDTO[]'
     ];
 
     /**
@@ -76,8 +75,7 @@ class TariffDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'type' => null,
         'amount' => null,
         'currency' => null,
-        'parameters' => null,
-        'percent' => null
+        'parameters' => null
     ];
 
     /**
@@ -89,8 +87,7 @@ class TariffDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'type' => false,
         'amount' => false,
         'currency' => false,
-        'parameters' => false,
-        'percent' => false
+        'parameters' => false
     ];
 
     /**
@@ -182,8 +179,7 @@ class TariffDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'type' => 'type',
         'amount' => 'amount',
         'currency' => 'currency',
-        'parameters' => 'parameters',
-        'percent' => 'percent'
+        'parameters' => 'parameters'
     ];
 
     /**
@@ -195,8 +191,7 @@ class TariffDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'type' => 'setType',
         'amount' => 'setAmount',
         'currency' => 'setCurrency',
-        'parameters' => 'setParameters',
-        'percent' => 'setPercent'
+        'parameters' => 'setParameters'
     ];
 
     /**
@@ -208,8 +203,7 @@ class TariffDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'type' => 'getType',
         'amount' => 'getAmount',
         'currency' => 'getCurrency',
-        'parameters' => 'getParameters',
-        'percent' => 'getPercent'
+        'parameters' => 'getParameters'
     ];
 
     /**
@@ -273,7 +267,6 @@ class TariffDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('amount', $data ?? [], null);
         $this->setIfExists('currency', $data ?? [], null);
         $this->setIfExists('parameters', $data ?? [], null);
-        $this->setIfExists('percent', $data ?? [], null);
     }
 
     /**
@@ -434,35 +427,6 @@ class TariffDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable parameters cannot be null');
         }
         $this->container['parameters'] = $parameters;
-
-        return $this;
-    }
-
-    /**
-     * Gets percent
-     *
-     * @return float|null
-     * @deprecated
-     */
-    public function getPercent()
-    {
-        return $this->container['percent'];
-    }
-
-    /**
-     * Sets percent
-     *
-     * @param float|null $percent Значение тарифа в процентах.
-     *
-     * @return self
-     * @deprecated
-     */
-    public function setPercent($percent)
-    {
-        if (is_null($percent)) {
-            throw new \InvalidArgumentException('non-nullable percent cannot be null');
-        }
-        $this->container['percent'] = $percent;
 
         return $this;
     }

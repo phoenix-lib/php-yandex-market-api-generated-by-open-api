@@ -114,13 +114,4 @@ class TariffDTOTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
-
-    /**
-     * Test attribute "percent"
-     */
-    public function testPropertyPercent()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
 }

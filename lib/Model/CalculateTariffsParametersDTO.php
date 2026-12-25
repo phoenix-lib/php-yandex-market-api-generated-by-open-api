@@ -429,7 +429,7 @@ class CalculateTariffsParametersDTO implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets payment_delay_weeks
      *
-     * @param int|null $payment_delay_weeks Отсрочка выплат при еженедельном графике — сколько недель назад были доставлены заказы, за которые приходит выплата.  Допустимые значения: 0, 1, 2 или 4.  Значения параметра `paymentDelayWeeks`, отличные от 0, допускаются только вместе с параметром `frequency` равным 'WEEKLY'. Использование других значений параметра `frequency` совместно с `paymentDelayWeeks` приведет к ошибке.
+     * @param int|null $payment_delay_weeks Отсрочка выплат в неделях.  Если передаете `paymentDelayWeeks`, обязательно укажите `frequency`.  Для ежедневных выплат (`DAILY`) в России и для любого графика выплат на Market Yandex Go в Узбекистане передайте `0` или пропустите параметр.  Для еженедельных выплат (`WEEKLY`) в России укажите `1`, `2` или `4`. Это правило действует и при продажах из-за рубежа в Россию по модели `FBS` или `FBY`.
      *
      * @return self
      */

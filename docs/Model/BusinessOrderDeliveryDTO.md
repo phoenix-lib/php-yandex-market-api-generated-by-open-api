@@ -8,9 +8,9 @@ Name | Type | Description | Notes
 **service_name** | **string** | Название службы доставки. |
 **delivery_service_id** | **int** | Идентификатор службы доставки. |
 **delivery_partner_type** | [**\OpenAPI\Client\Model\OrderDeliveryPartnerType**](OrderDeliveryPartnerType.md) |  |
-**dates** | [**\OpenAPI\Client\Model\BusinessOrderDeliveryDatesDTO**](BusinessOrderDeliveryDatesDTO.md) |  |
 **warehouse_id** | **string** | Идентификатор склада в системе магазина, на который сформирован заказ. | [optional]
 **dispatch_type** | [**\OpenAPI\Client\Model\OrderDeliveryDispatchType**](OrderDeliveryDispatchType.md) |  | [optional]
+**dates** | [**\OpenAPI\Client\Model\BusinessOrderDeliveryDatesDTO**](BusinessOrderDeliveryDatesDTO.md) |  | [optional]
 **shipment** | [**\OpenAPI\Client\Model\BusinessOrderShipmentDTO**](BusinessOrderShipmentDTO.md) |  | [optional]
 **courier** | [**\OpenAPI\Client\Model\BusinessOrderCourierDeliveryDTO**](BusinessOrderCourierDeliveryDTO.md) |  | [optional]
 **pickup** | [**\OpenAPI\Client\Model\BusinessOrderPickupDeliveryDTO**](BusinessOrderPickupDeliveryDTO.md) |  | [optional]

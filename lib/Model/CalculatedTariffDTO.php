@@ -384,7 +384,7 @@ class CalculatedTariffDTO implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets amount
      *
-     * @param float|null $amount Стоимость услуги в рублях.
+     * @param float|null $amount Стоимость услуги. Валюта указана в `currency`.
      *
      * @return self
      */

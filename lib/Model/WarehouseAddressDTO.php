@@ -59,11 +59,11 @@ class WarehouseAddressDTO implements ModelInterface, ArrayAccess, \JsonSerializa
       */
     protected static $openAPITypes = [
         'city' => 'string',
-        'gps' => '\OpenAPI\Client\Model\GpsDTO',
         'street' => 'string',
         'number' => 'string',
         'building' => 'string',
-        'block' => 'string'
+        'block' => 'string',
+        'gps' => '\OpenAPI\Client\Model\GpsDTO'
     ];
 
     /**
@@ -75,11 +75,11 @@ class WarehouseAddressDTO implements ModelInterface, ArrayAccess, \JsonSerializa
       */
     protected static $openAPIFormats = [
         'city' => null,
-        'gps' => null,
         'street' => null,
         'number' => null,
         'building' => null,
-        'block' => null
+        'block' => null,
+        'gps' => null
     ];
 
     /**
@@ -89,11 +89,11 @@ class WarehouseAddressDTO implements ModelInterface, ArrayAccess, \JsonSerializa
       */
     protected static array $openAPINullables = [
         'city' => false,
-        'gps' => false,
         'street' => false,
         'number' => false,
         'building' => false,
-        'block' => false
+        'block' => false,
+        'gps' => false
     ];
 
     /**
@@ -183,11 +183,11 @@ class WarehouseAddressDTO implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     protected static $attributeMap = [
         'city' => 'city',
-        'gps' => 'gps',
         'street' => 'street',
         'number' => 'number',
         'building' => 'building',
-        'block' => 'block'
+        'block' => 'block',
+        'gps' => 'gps'
     ];
 
     /**
@@ -197,11 +197,11 @@ class WarehouseAddressDTO implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     protected static $setters = [
         'city' => 'setCity',
-        'gps' => 'setGps',
         'street' => 'setStreet',
         'number' => 'setNumber',
         'building' => 'setBuilding',
-        'block' => 'setBlock'
+        'block' => 'setBlock',
+        'gps' => 'setGps'
     ];
 
     /**
@@ -211,11 +211,11 @@ class WarehouseAddressDTO implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     protected static $getters = [
         'city' => 'getCity',
-        'gps' => 'getGps',
         'street' => 'getStreet',
         'number' => 'getNumber',
         'building' => 'getBuilding',
-        'block' => 'getBlock'
+        'block' => 'getBlock',
+        'gps' => 'getGps'
     ];
 
     /**
@@ -276,11 +276,11 @@ class WarehouseAddressDTO implements ModelInterface, ArrayAccess, \JsonSerializa
     public function __construct(?array $data = null)
     {
         $this->setIfExists('city', $data ?? [], null);
-        $this->setIfExists('gps', $data ?? [], null);
         $this->setIfExists('street', $data ?? [], null);
         $this->setIfExists('number', $data ?? [], null);
         $this->setIfExists('building', $data ?? [], null);
         $this->setIfExists('block', $data ?? [], null);
+        $this->setIfExists('gps', $data ?? [], null);
     }
 
     /**
@@ -317,9 +317,6 @@ class WarehouseAddressDTO implements ModelInterface, ArrayAccess, \JsonSerializa
             $invalidProperties[] = "invalid value for 'city', the character length must be smaller than or equal to 200.";
         }
 
-        if ($this->container['gps'] === null) {
-            $invalidProperties[] = "'gps' can't be null";
-        }
         if (!is_null($this->container['street']) && (mb_strlen($this->container['street']) > 512)) {
             $invalidProperties[] = "invalid value for 'street', the character length must be smaller than or equal to 512.";
         }
@@ -378,33 +375,6 @@ class WarehouseAddressDTO implements ModelInterface, ArrayAccess, \JsonSerializa
         }
 
         $this->container['city'] = $city;
-
-        return $this;
-    }
-
-    /**
-     * Gets gps
-     *
-     * @return \OpenAPI\Client\Model\GpsDTO
-     */
-    public function getGps()
-    {
-        return $this->container['gps'];
-    }
-
-    /**
-     * Sets gps
-     *
-     * @param \OpenAPI\Client\Model\GpsDTO $gps gps
-     *
-     * @return self
-     */
-    public function setGps($gps)
-    {
-        if (is_null($gps)) {
-            throw new \InvalidArgumentException('non-nullable gps cannot be null');
-        }
-        $this->container['gps'] = $gps;
 
         return $this;
     }
@@ -529,6 +499,33 @@ class WarehouseAddressDTO implements ModelInterface, ArrayAccess, \JsonSerializa
         }
 
         $this->container['block'] = $block;
+
+        return $this;
+    }
+
+    /**
+     * Gets gps
+     *
+     * @return \OpenAPI\Client\Model\GpsDTO|null
+     */
+    public function getGps()
+    {
+        return $this->container['gps'];
+    }
+
+    /**
+     * Sets gps
+     *
+     * @param \OpenAPI\Client\Model\GpsDTO|null $gps gps
+     *
+     * @return self
+     */
+    public function setGps($gps)
+    {
+        if (is_null($gps)) {
+            throw new \InvalidArgumentException('non-nullable gps cannot be null');
+        }
+        $this->container['gps'] = $gps;
 
         return $this;
     }

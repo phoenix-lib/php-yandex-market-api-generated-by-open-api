@@ -324,6 +324,18 @@ class ReportsApiTest extends TestCase
     }
 
     /**
+     * Test case for generateStocksReport
+     *
+     * Отчет по остаткам на складах партнера.
+     *
+     */
+    public function testGenerateStocksReport()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for generateUnitedMarketplaceServicesReport
      *
      * Отчет по стоимости услуг.
@@ -366,6 +378,18 @@ class ReportsApiTest extends TestCase
      *
      */
     public function testGenerateUnitedReturnsReport()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for getBusinessReportInfo
+     *
+     * Получение информации об отчетах и документах кабинета.
+     *
+     */
+    public function testGetBusinessReportInfo()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

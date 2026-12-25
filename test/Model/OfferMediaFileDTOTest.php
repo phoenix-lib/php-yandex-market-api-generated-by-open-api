@@ -89,6 +89,15 @@ class OfferMediaFileDTOTest extends TestCase
     }
 
     /**
+     * Test attribute "market_url"
+     */
+    public function testPropertyMarketUrl()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "title"
      */
     public function testPropertyTitle()
