@@ -89,24 +89,6 @@ class GenerateUnitedNettingReportRequestTest extends TestCase
     }
 
     /**
-     * Test attribute "date_time_from"
-     */
-    public function testPropertyDateTimeFrom()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "date_time_to"
-     */
-    public function testPropertyDateTimeTo()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "date_from"
      */
     public function testPropertyDateFrom()

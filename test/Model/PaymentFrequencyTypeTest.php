@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * PaymentFrequencyTypeTest Class Doc Comment
  *
  * @category    Class
- * @description Частота выплат:  * &#x60;DAILY&#x60; — ежедневно. * &#x60;WEEKLY&#x60; — раз в неделю. * &#x60;BIWEEKLY&#x60; — раз в две недели. * &#x60;MONTHLY&#x60; — раз в месяц.  Подробнее о графике выплат читайте [в Справке Маркета для продавцов](https://yandex.ru/support/marketplace/introduction/rates/acquiring.html).
+ * @description Для магазинов в России доступны только выплаты каждый день (&#x60;DAILY&#x60;) или раз в неделю (&#x60;WEEKLY&#x60;). Для еженедельных выплат укажите отсрочку в параметре &#x60;paymentDelayWeeks&#x60;.  Если продаете товары из-за рубежа в Россию по модели &#x60;FBS&#x60; или &#x60;FBY&#x60;, укажите &#x60;WEEKLY&#x60; и отсрочку в 1, 2 или 4 недели.  На Market Yandex Go в Узбекистане выплаты доступны без отсрочки. Кроме &#x60;DAILY&#x60; и &#x60;WEEKLY&#x60; можно выбрать выплаты раз в 2 недели (&#x60;BIWEEKLY&#x60;) или раз в месяц (&#x60;MONTHLY&#x60;).  [Как график выплат влияет на стоимость перевода платежей](https://yandex.ru/support/marketplace/ru/introduction/rates/acquiring.html).
  * @package     OpenAPI\Client
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech

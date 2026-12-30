@@ -10,6 +10,7 @@ All URIs are relative to https://api.partner.market.yandex.ru, except if the ope
 | [**getPrices()**](PricesApi.md#getPrices) | **GET** /v2/campaigns/{campaignId}/offer-prices | Список цен |
 | [**getPricesByOfferIds()**](PricesApi.md#getPricesByOfferIds) | **POST** /v2/campaigns/{campaignId}/offer-prices | Просмотр цен на указанные товары в конкретном магазине |
 | [**updateBusinessPrices()**](PricesApi.md#updateBusinessPrices) | **POST** /v2/businesses/{businessId}/offer-prices/updates | Установка цен на товары для всех магазинов |
+| [**updateOfferPrices()**](PricesApi.md#updateOfferPrices) | **POST** /v3/businesses/{businessId}/offer-prices/update | Установка общих цен и цен в отдельных магазинах |
 | [**updatePrices()**](PricesApi.md#updatePrices) | **POST** /v2/campaigns/{campaignId}/offer-prices/updates | Установка цен на товары в конкретном магазине |
 
 
@@ -234,7 +235,7 @@ updateBusinessPrices($business_id, $update_business_prices_request): \OpenAPI\Cl
 
 Установка цен на товары для всех магазинов
 
-{% include notitle [access](../../_auto/method_scopes/updateBusinessPrices.md) %}  Устанавливает цены, которые действуют во всех магазинах. Чтобы получить рекомендации Маркета, касающиеся цен, выполните запрос [POST v2/businesses/{businessId}/offers/recommendations](../../reference/offers/getOfferRecommendations.md).  При необходимости передавайте НДС с помощью параметра `vat` в запросе [POST v2/campaigns/{campaignId}/offers/update](../../reference/offers/updateCampaignOffers.md).  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  {% include notitle [limit](../../_auto/method_limits/updateBusinessPrices.md) %}
+{% include notitle [access](../../_auto/method_scopes/updateBusinessPrices.md) %}  Устанавливает цены, которые действуют во всех магазинах. Чтобы получить рекомендации Маркета, касающиеся цен, выполните запрос [POST v2/businesses/{businessId}/offers/recommendations](../../reference/offers/getOfferRecommendations.md).  При необходимости передавайте НДС с помощью параметра `vat` в запросе [POST v2/campaigns/{campaignId}/offers/update](../../reference/offers/updateCampaignOffers.md).  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * [Как изменить цены на товары](../../step-by-step/assortment-change-prices.md)  {% include notitle [limit](../../_auto/method_limits/updateBusinessPrices.md) %}
 
 ### Example
 
@@ -293,6 +294,73 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `updateOfferPrices()`
+
+```php
+updateOfferPrices($business_id, $update_offer_prices_request): \OpenAPI\Client\Model\UpdateOfferPricesResponse
+```
+
+Установка общих цен и цен в отдельных магазинах
+
+{% include notitle [access](../../_auto/method_scopes/updateOfferPrices.md) %}  Устанавливает общие цены товаров в кабинете и собственные цены отдельных магазинов. В одном запросе можно передать цены для разных магазинов и общие цены.  Для общей цены не передавайте `campaignId` в элементе `offers`. Для собственной цены магазина укажите его `campaignId`. Для одного товара можно передать несколько элементов с разными целями обновления: общую цену и цены в разных магазинах.  Если у элемента есть ошибки, все его изменения отклоняются. Остальные элементы принимаются независимо, в том числе другие цены того же товара. Ответ содержит только отклоненные элементы в `result.rejectedOffers` и возвращается с кодом `200`, даже если отклонены все элементы. Для каждого отклоненного элемента возвращается непустой список `errors` с кодами ошибок и, если есть, их описаниями.  Ошибки бизнес-проверок цены, НДС и доступности магазина возвращаются в `rejectedOffers`.  Если магазин использует только общие цены, изменение его собственной цены отклоняется. Общие цены и цены других магазинов из того же запроса обрабатываются независимо. Если кабинет заблокирован из-за переноса магазина в другой кабинет, метод возвращает `423` для всего запроса. В этом случае ни один элемент не принимается в обработку.  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Ответ подтверждает прием изменений в обработку. Он не подтверждает, что цены уже применились. Это занимает до нескольких минут. Для проверки цены конкретных товаров используйте [POST v2/businesses/{businessId}/offer-prices](../../reference/prices/getDefaultPrices.md) или [POST v2/campaigns/{campaignId}/offer-prices](../../reference/prices/getPricesByOfferIds.md).  {% endnote %}  {% include notitle [limit](../../_auto/method_limits/updateOfferPrices.md) %}
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: ApiKey
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKey('Api-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Api-Key', 'Bearer');
+
+// Configure OAuth2 access token for authorization: OAuth
+$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new OpenAPI\Client\Api\PricesApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$business_id = 56; // int | Идентификатор кабинета.  {% if audience == \"partner\" %}  Чтобы его узнать, воспользуйтесь запросом [GET v2/campaigns](../../reference/campaigns/getCampaigns.md).  ℹ️ [Что такое кабинет и магазин на Маркете](https://yandex.ru/support/marketplace/account/introduction.html)  {% endif %}
+$update_offer_prices_request = {offers=[{offerId=SKU-1, price={value=1000, currencyId=RUR, discountBase=1200, minimumForBestseller=950}}, {offerId=SKU-1, campaignId=123456, price={value=1100, currencyId=RUR, vat=14}}, {offerId=SKU-2, campaignId=123456}]}; // \OpenAPI\Client\Model\UpdateOfferPricesRequest
+
+try {
+    $result = $apiInstance->updateOfferPrices($business_id, $update_offer_prices_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling PricesApi->updateOfferPrices: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **business_id** | **int**| Идентификатор кабинета.  {% if audience &#x3D;&#x3D; \&quot;partner\&quot; %}  Чтобы его узнать, воспользуйтесь запросом [GET v2/campaigns](../../reference/campaigns/getCampaigns.md).  ℹ️ [Что такое кабинет и магазин на Маркете](https://yandex.ru/support/marketplace/account/introduction.html)  {% endif %} | |
+| **update_offer_prices_request** | [**\OpenAPI\Client\Model\UpdateOfferPricesRequest**](../Model/UpdateOfferPricesRequest.md)|  | |
+
+### Return type
+
+[**\OpenAPI\Client\Model\UpdateOfferPricesResponse**](../Model/UpdateOfferPricesResponse.md)
+
+### Authorization
+
+[ApiKey](../../README.md#ApiKey), [OAuth](../../README.md#OAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `updatePrices()`
 
 ```php
@@ -301,7 +369,7 @@ updatePrices($campaign_id, $update_prices_request): \OpenAPI\Client\Model\EmptyA
 
 Установка цен на товары в конкретном магазине
 
-{% include notitle [access](../../_auto/method_scopes/updatePrices.md) %}  Устанавливает цены на товары в магазине. Чтобы получить рекомендации Маркета, касающиеся цен, выполните запрос [POST v2/businesses/{businessId}/offers/recommendations](../../reference/offers/getOfferRecommendations.md).  {% note warning \"Метод только для отдельных магазинов\" %}  Вам доступен этот метод, если в кабинете продавца на Маркете есть возможность установить уникальные цены в отдельных магазинах. Как это проверить — в методе [POST v2/businesses/{businessId}/settings](../../reference/businesses/getBusinessSettings.md) в параметре `onlyDefaultPrice` возвращается значение `false`.  В ином случае используйте метод управления ценами, которые действуют во всех магазинах, — [POST v2/businesses/{businessId}/offer-prices/updates](../../reference/prices/updateBusinessPrices.md).  {% endnote %}  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  {% include notitle [limit](../../_auto/method_limits/updatePrices.md) %}
+{% include notitle [access](../../_auto/method_scopes/updatePrices.md) %}  Устанавливает цены на товары в магазине. Чтобы получить рекомендации Маркета, касающиеся цен, выполните запрос [POST v2/businesses/{businessId}/offers/recommendations](../../reference/offers/getOfferRecommendations.md).  {% note warning \"Метод только для отдельных магазинов\" %}  Вам доступен этот метод, если в кабинете продавца на Маркете есть возможность установить уникальные цены в отдельных магазинах. Как это проверить — в методе [POST v2/businesses/{businessId}/settings](../../reference/businesses/getBusinessSettings.md) в параметре `onlyDefaultPrice` возвращается значение `false`.  Если доступны только общие цены, используйте [POST v3/businesses/{businessId}/offer-prices/update](../../reference/prices/updateOfferPrices.md). Передайте товар без `campaignId` в элементе `offers`.  {% endnote %}  {% note info \"Данные в каталоге обновляются не мгновенно\" %}  Это занимает до нескольких минут.  {% endnote %}  **Пошаговые инструкции**  * [Как изменить цены на товары](../../step-by-step/assortment-change-prices.md)  {% include notitle [limit](../../_auto/method_limits/updatePrices.md) %}
 
 ### Example
 

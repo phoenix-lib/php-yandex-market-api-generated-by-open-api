@@ -160,7 +160,7 @@ class ReturnsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \OpenAPI\Client\Model\CancelReturnResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse
+     * @return \OpenAPI\Client\Model\CancelReturnResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse
      */
     public function cancelReturn($campaign_id, $cancel_return_request, string $contentType = self::contentTypes['cancelReturn'][0])
     {
@@ -179,7 +179,7 @@ class ReturnsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \OpenAPI\Client\Model\CancelReturnResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \OpenAPI\Client\Model\CancelReturnResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function cancelReturnWithHttpInfo($campaign_id, $cancel_return_request, string $contentType = self::contentTypes['cancelReturn'][0])
     {
@@ -217,31 +217,31 @@ class ReturnsApi
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $request,
                         $response,
                     );
                 case 420:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $request,
                         $response,
                     );
@@ -280,7 +280,7 @@ class ReturnsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -288,7 +288,7 @@ class ReturnsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -296,7 +296,7 @@ class ReturnsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -304,7 +304,7 @@ class ReturnsApi
                 case 420:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -312,7 +312,7 @@ class ReturnsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -529,7 +529,7 @@ class ReturnsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \OpenAPI\Client\Model\CreateReturnResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse
+     * @return \OpenAPI\Client\Model\CreateReturnResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse
      */
     public function createReturn($campaign_id, $create_return_request, string $contentType = self::contentTypes['createReturn'][0])
     {
@@ -548,7 +548,7 @@ class ReturnsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \OpenAPI\Client\Model\CreateReturnResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \OpenAPI\Client\Model\CreateReturnResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function createReturnWithHttpInfo($campaign_id, $create_return_request, string $contentType = self::contentTypes['createReturn'][0])
     {
@@ -586,31 +586,31 @@ class ReturnsApi
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $request,
                         $response,
                     );
                 case 420:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $request,
                         $response,
                     );
@@ -649,7 +649,7 @@ class ReturnsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -657,7 +657,7 @@ class ReturnsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -665,7 +665,7 @@ class ReturnsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -673,7 +673,7 @@ class ReturnsApi
                 case 420:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -681,7 +681,7 @@ class ReturnsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -899,7 +899,7 @@ class ReturnsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \OpenAPI\Client\Model\GetReturnResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiNotFoundErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse
+     * @return \OpenAPI\Client\Model\GetReturnResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse
      */
     public function getReturn($campaign_id, $order_id, $return_id, string $contentType = self::contentTypes['getReturn'][0])
     {
@@ -919,7 +919,7 @@ class ReturnsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \OpenAPI\Client\Model\GetReturnResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiNotFoundErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \OpenAPI\Client\Model\GetReturnResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function getReturnWithHttpInfo($campaign_id, $order_id, $return_id, string $contentType = self::contentTypes['getReturn'][0])
     {
@@ -957,37 +957,37 @@ class ReturnsApi
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiNotFoundErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse',
                         $request,
                         $response,
                     );
                 case 420:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $request,
                         $response,
                     );
@@ -1026,7 +1026,7 @@ class ReturnsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1034,7 +1034,7 @@ class ReturnsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1042,7 +1042,7 @@ class ReturnsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1050,7 +1050,7 @@ class ReturnsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiNotFoundErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1058,7 +1058,7 @@ class ReturnsApi
                 case 420:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1066,7 +1066,7 @@ class ReturnsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1303,7 +1303,7 @@ class ReturnsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \SplFileObject|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiNotFoundErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse
+     * @return \SplFileObject|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse
      */
     public function getReturnApplication($campaign_id, $order_id, $return_id, string $contentType = self::contentTypes['getReturnApplication'][0])
     {
@@ -1323,7 +1323,7 @@ class ReturnsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \SplFileObject|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiNotFoundErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \SplFileObject|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function getReturnApplicationWithHttpInfo($campaign_id, $order_id, $return_id, string $contentType = self::contentTypes['getReturnApplication'][0])
     {
@@ -1361,37 +1361,37 @@ class ReturnsApi
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiNotFoundErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse',
                         $request,
                         $response,
                     );
                 case 420:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $request,
                         $response,
                     );
@@ -1430,7 +1430,7 @@ class ReturnsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1438,7 +1438,7 @@ class ReturnsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1446,7 +1446,7 @@ class ReturnsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1454,7 +1454,7 @@ class ReturnsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiNotFoundErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1462,7 +1462,7 @@ class ReturnsApi
                 case 420:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1470,7 +1470,7 @@ class ReturnsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1706,7 +1706,7 @@ class ReturnsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \OpenAPI\Client\Model\GetReturnAvailableDecisionsResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiNotFoundErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse
+     * @return \OpenAPI\Client\Model\GetReturnAvailableDecisionsResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse
      */
     public function getReturnAvailableDecisions($business_id, $get_return_available_decisions_request, string $contentType = self::contentTypes['getReturnAvailableDecisions'][0])
     {
@@ -1725,7 +1725,7 @@ class ReturnsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \OpenAPI\Client\Model\GetReturnAvailableDecisionsResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiNotFoundErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \OpenAPI\Client\Model\GetReturnAvailableDecisionsResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function getReturnAvailableDecisionsWithHttpInfo($business_id, $get_return_available_decisions_request, string $contentType = self::contentTypes['getReturnAvailableDecisions'][0])
     {
@@ -1763,37 +1763,37 @@ class ReturnsApi
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiNotFoundErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse',
                         $request,
                         $response,
                     );
                 case 420:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $request,
                         $response,
                     );
@@ -1832,7 +1832,7 @@ class ReturnsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1840,7 +1840,7 @@ class ReturnsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1848,7 +1848,7 @@ class ReturnsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1856,7 +1856,7 @@ class ReturnsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiNotFoundErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1864,7 +1864,7 @@ class ReturnsApi
                 case 420:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1872,7 +1872,7 @@ class ReturnsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2092,7 +2092,7 @@ class ReturnsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \SplFileObject|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiNotFoundErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse
+     * @return \SplFileObject|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse
      */
     public function getReturnPhoto($campaign_id, $order_id, $return_id, $item_id, $image_hash, string $contentType = self::contentTypes['getReturnPhoto'][0])
     {
@@ -2114,7 +2114,7 @@ class ReturnsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \SplFileObject|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiNotFoundErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \SplFileObject|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function getReturnPhotoWithHttpInfo($campaign_id, $order_id, $return_id, $item_id, $image_hash, string $contentType = self::contentTypes['getReturnPhoto'][0])
     {
@@ -2152,37 +2152,37 @@ class ReturnsApi
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiNotFoundErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse',
                         $request,
                         $response,
                     );
                 case 420:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $request,
                         $response,
                     );
@@ -2221,7 +2221,7 @@ class ReturnsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2229,7 +2229,7 @@ class ReturnsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2237,7 +2237,7 @@ class ReturnsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2245,7 +2245,7 @@ class ReturnsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiNotFoundErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2253,7 +2253,7 @@ class ReturnsApi
                 case 420:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2261,7 +2261,7 @@ class ReturnsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2536,17 +2536,15 @@ class ReturnsApi
      * @param  \OpenAPI\Client\Model\ReturnType|null $type Тип заказа для фильтрации:  * &#x60;UNREDEEMED&#x60; — невыкуп.  * &#x60;RETURN&#x60; — возврат.  Если не указать, в ответе будут и невыкупы, и возвраты. (optional)
      * @param  \DateTime|null $from_date Начальная дата для фильтрации невыкупов или возвратов по дате обновления.  Формат: &#x60;ГГГГ-ММ-ДД&#x60;. (optional)
      * @param  \DateTime|null $to_date Конечная дата для фильтрации невыкупов или возвратов по дате обновления.  Формат: &#x60;ГГГГ-ММ-ДД&#x60;. (optional)
-     * @param  \DateTime|null $from_date2 {% note warning \&quot;Вместо него используйте &#x60;fromDate&#x60;.\&quot; %}     {% endnote %}  Начальная дата для фильтрации невыкупов или возвратов по дате обновления. (optional) (deprecated)
-     * @param  \DateTime|null $to_date2 {% note warning \&quot;Вместо него используйте &#x60;toDate&#x60;.\&quot; %}     {% endnote %}  Конечная дата для фильтрации невыкупов или возвратов по дате обновления. (optional) (deprecated)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getReturns'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \OpenAPI\Client\Model\GetReturnsResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiNotFoundErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse
+     * @return \OpenAPI\Client\Model\GetReturnsResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse
      */
-    public function getReturns($campaign_id, $page_token = null, $limit = 50, $order_ids = null, $statuses = null, $shipment_statuses = null, $type = null, $from_date = null, $to_date = null, $from_date2 = null, $to_date2 = null, string $contentType = self::contentTypes['getReturns'][0])
+    public function getReturns($campaign_id, $page_token = null, $limit = 50, $order_ids = null, $statuses = null, $shipment_statuses = null, $type = null, $from_date = null, $to_date = null, string $contentType = self::contentTypes['getReturns'][0])
     {
-        list($response) = $this->getReturnsWithHttpInfo($campaign_id, $page_token, $limit, $order_ids, $statuses, $shipment_statuses, $type, $from_date, $to_date, $from_date2, $to_date2, $contentType);
+        list($response) = $this->getReturnsWithHttpInfo($campaign_id, $page_token, $limit, $order_ids, $statuses, $shipment_statuses, $type, $from_date, $to_date, $contentType);
         return $response;
     }
 
@@ -2564,17 +2562,15 @@ class ReturnsApi
      * @param  \OpenAPI\Client\Model\ReturnType|null $type Тип заказа для фильтрации:  * &#x60;UNREDEEMED&#x60; — невыкуп.  * &#x60;RETURN&#x60; — возврат.  Если не указать, в ответе будут и невыкупы, и возвраты. (optional)
      * @param  \DateTime|null $from_date Начальная дата для фильтрации невыкупов или возвратов по дате обновления.  Формат: &#x60;ГГГГ-ММ-ДД&#x60;. (optional)
      * @param  \DateTime|null $to_date Конечная дата для фильтрации невыкупов или возвратов по дате обновления.  Формат: &#x60;ГГГГ-ММ-ДД&#x60;. (optional)
-     * @param  \DateTime|null $from_date2 {% note warning \&quot;Вместо него используйте &#x60;fromDate&#x60;.\&quot; %}     {% endnote %}  Начальная дата для фильтрации невыкупов или возвратов по дате обновления. (optional) (deprecated)
-     * @param  \DateTime|null $to_date2 {% note warning \&quot;Вместо него используйте &#x60;toDate&#x60;.\&quot; %}     {% endnote %}  Конечная дата для фильтрации невыкупов или возвратов по дате обновления. (optional) (deprecated)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getReturns'] to see the possible values for this operation
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \OpenAPI\Client\Model\GetReturnsResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiNotFoundErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \OpenAPI\Client\Model\GetReturnsResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getReturnsWithHttpInfo($campaign_id, $page_token = null, $limit = 50, $order_ids = null, $statuses = null, $shipment_statuses = null, $type = null, $from_date = null, $to_date = null, $from_date2 = null, $to_date2 = null, string $contentType = self::contentTypes['getReturns'][0])
+    public function getReturnsWithHttpInfo($campaign_id, $page_token = null, $limit = 50, $order_ids = null, $statuses = null, $shipment_statuses = null, $type = null, $from_date = null, $to_date = null, string $contentType = self::contentTypes['getReturns'][0])
     {
-        $request = $this->getReturnsRequest($campaign_id, $page_token, $limit, $order_ids, $statuses, $shipment_statuses, $type, $from_date, $to_date, $from_date2, $to_date2, $contentType);
+        $request = $this->getReturnsRequest($campaign_id, $page_token, $limit, $order_ids, $statuses, $shipment_statuses, $type, $from_date, $to_date, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2608,37 +2604,37 @@ class ReturnsApi
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiNotFoundErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse',
                         $request,
                         $response,
                     );
                 case 420:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $request,
                         $response,
                     );
@@ -2677,7 +2673,7 @@ class ReturnsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2685,7 +2681,7 @@ class ReturnsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2693,7 +2689,7 @@ class ReturnsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2701,7 +2697,7 @@ class ReturnsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiNotFoundErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2709,7 +2705,7 @@ class ReturnsApi
                 case 420:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2717,7 +2713,7 @@ class ReturnsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2743,16 +2739,14 @@ class ReturnsApi
      * @param  \OpenAPI\Client\Model\ReturnType|null $type Тип заказа для фильтрации:  * &#x60;UNREDEEMED&#x60; — невыкуп.  * &#x60;RETURN&#x60; — возврат.  Если не указать, в ответе будут и невыкупы, и возвраты. (optional)
      * @param  \DateTime|null $from_date Начальная дата для фильтрации невыкупов или возвратов по дате обновления.  Формат: &#x60;ГГГГ-ММ-ДД&#x60;. (optional)
      * @param  \DateTime|null $to_date Конечная дата для фильтрации невыкупов или возвратов по дате обновления.  Формат: &#x60;ГГГГ-ММ-ДД&#x60;. (optional)
-     * @param  \DateTime|null $from_date2 {% note warning \&quot;Вместо него используйте &#x60;fromDate&#x60;.\&quot; %}     {% endnote %}  Начальная дата для фильтрации невыкупов или возвратов по дате обновления. (optional) (deprecated)
-     * @param  \DateTime|null $to_date2 {% note warning \&quot;Вместо него используйте &#x60;toDate&#x60;.\&quot; %}     {% endnote %}  Конечная дата для фильтрации невыкупов или возвратов по дате обновления. (optional) (deprecated)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getReturns'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getReturnsAsync($campaign_id, $page_token = null, $limit = 50, $order_ids = null, $statuses = null, $shipment_statuses = null, $type = null, $from_date = null, $to_date = null, $from_date2 = null, $to_date2 = null, string $contentType = self::contentTypes['getReturns'][0])
+    public function getReturnsAsync($campaign_id, $page_token = null, $limit = 50, $order_ids = null, $statuses = null, $shipment_statuses = null, $type = null, $from_date = null, $to_date = null, string $contentType = self::contentTypes['getReturns'][0])
     {
-        return $this->getReturnsAsyncWithHttpInfo($campaign_id, $page_token, $limit, $order_ids, $statuses, $shipment_statuses, $type, $from_date, $to_date, $from_date2, $to_date2, $contentType)
+        return $this->getReturnsAsyncWithHttpInfo($campaign_id, $page_token, $limit, $order_ids, $statuses, $shipment_statuses, $type, $from_date, $to_date, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2774,17 +2768,15 @@ class ReturnsApi
      * @param  \OpenAPI\Client\Model\ReturnType|null $type Тип заказа для фильтрации:  * &#x60;UNREDEEMED&#x60; — невыкуп.  * &#x60;RETURN&#x60; — возврат.  Если не указать, в ответе будут и невыкупы, и возвраты. (optional)
      * @param  \DateTime|null $from_date Начальная дата для фильтрации невыкупов или возвратов по дате обновления.  Формат: &#x60;ГГГГ-ММ-ДД&#x60;. (optional)
      * @param  \DateTime|null $to_date Конечная дата для фильтрации невыкупов или возвратов по дате обновления.  Формат: &#x60;ГГГГ-ММ-ДД&#x60;. (optional)
-     * @param  \DateTime|null $from_date2 {% note warning \&quot;Вместо него используйте &#x60;fromDate&#x60;.\&quot; %}     {% endnote %}  Начальная дата для фильтрации невыкупов или возвратов по дате обновления. (optional) (deprecated)
-     * @param  \DateTime|null $to_date2 {% note warning \&quot;Вместо него используйте &#x60;toDate&#x60;.\&quot; %}     {% endnote %}  Конечная дата для фильтрации невыкупов или возвратов по дате обновления. (optional) (deprecated)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getReturns'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getReturnsAsyncWithHttpInfo($campaign_id, $page_token = null, $limit = 50, $order_ids = null, $statuses = null, $shipment_statuses = null, $type = null, $from_date = null, $to_date = null, $from_date2 = null, $to_date2 = null, string $contentType = self::contentTypes['getReturns'][0])
+    public function getReturnsAsyncWithHttpInfo($campaign_id, $page_token = null, $limit = 50, $order_ids = null, $statuses = null, $shipment_statuses = null, $type = null, $from_date = null, $to_date = null, string $contentType = self::contentTypes['getReturns'][0])
     {
         $returnType = '\OpenAPI\Client\Model\GetReturnsResponse';
-        $request = $this->getReturnsRequest($campaign_id, $page_token, $limit, $order_ids, $statuses, $shipment_statuses, $type, $from_date, $to_date, $from_date2, $to_date2, $contentType);
+        $request = $this->getReturnsRequest($campaign_id, $page_token, $limit, $order_ids, $statuses, $shipment_statuses, $type, $from_date, $to_date, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2834,14 +2826,12 @@ class ReturnsApi
      * @param  \OpenAPI\Client\Model\ReturnType|null $type Тип заказа для фильтрации:  * &#x60;UNREDEEMED&#x60; — невыкуп.  * &#x60;RETURN&#x60; — возврат.  Если не указать, в ответе будут и невыкупы, и возвраты. (optional)
      * @param  \DateTime|null $from_date Начальная дата для фильтрации невыкупов или возвратов по дате обновления.  Формат: &#x60;ГГГГ-ММ-ДД&#x60;. (optional)
      * @param  \DateTime|null $to_date Конечная дата для фильтрации невыкупов или возвратов по дате обновления.  Формат: &#x60;ГГГГ-ММ-ДД&#x60;. (optional)
-     * @param  \DateTime|null $from_date2 {% note warning \&quot;Вместо него используйте &#x60;fromDate&#x60;.\&quot; %}     {% endnote %}  Начальная дата для фильтрации невыкупов или возвратов по дате обновления. (optional) (deprecated)
-     * @param  \DateTime|null $to_date2 {% note warning \&quot;Вместо него используйте &#x60;toDate&#x60;.\&quot; %}     {% endnote %}  Конечная дата для фильтрации невыкупов или возвратов по дате обновления. (optional) (deprecated)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getReturns'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getReturnsRequest($campaign_id, $page_token = null, $limit = 50, $order_ids = null, $statuses = null, $shipment_statuses = null, $type = null, $from_date = null, $to_date = null, $from_date2 = null, $to_date2 = null, string $contentType = self::contentTypes['getReturns'][0])
+    public function getReturnsRequest($campaign_id, $page_token = null, $limit = 50, $order_ids = null, $statuses = null, $shipment_statuses = null, $type = null, $from_date = null, $to_date = null, string $contentType = self::contentTypes['getReturns'][0])
     {
 
         // verify the required parameter 'campaign_id' is set
@@ -2868,8 +2858,6 @@ class ReturnsApi
         
         
         
-
-
 
 
 
@@ -2948,24 +2936,6 @@ class ReturnsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $to_date,
             'toDate', // param base name
-            'string', // openApiType
-            '', // style
-            false, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $from_date2,
-            'from_date', // param base name
-            'string', // openApiType
-            '', // style
-            false, // explode
-            false // required
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $to_date2,
-            'to_date', // param base name
             'string', // openApiType
             '', // style
             false, // explode
@@ -3058,7 +3028,7 @@ class ReturnsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \OpenAPI\Client\Model\EmptyApiResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiNotFoundErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse
+     * @return \OpenAPI\Client\Model\EmptyApiResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse
      * @deprecated
      */
     public function setReturnDecision($campaign_id, $order_id, $return_id, $set_return_decision_request, string $contentType = self::contentTypes['setReturnDecision'][0])
@@ -3080,7 +3050,7 @@ class ReturnsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \OpenAPI\Client\Model\EmptyApiResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiNotFoundErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \OpenAPI\Client\Model\EmptyApiResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
      * @deprecated
      */
     public function setReturnDecisionWithHttpInfo($campaign_id, $order_id, $return_id, $set_return_decision_request, string $contentType = self::contentTypes['setReturnDecision'][0])
@@ -3119,37 +3089,37 @@ class ReturnsApi
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiNotFoundErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse',
                         $request,
                         $response,
                     );
                 case 420:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $request,
                         $response,
                     );
@@ -3188,7 +3158,7 @@ class ReturnsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3196,7 +3166,7 @@ class ReturnsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3204,7 +3174,7 @@ class ReturnsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3212,7 +3182,7 @@ class ReturnsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiNotFoundErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3220,7 +3190,7 @@ class ReturnsApi
                 case 420:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3228,7 +3198,7 @@ class ReturnsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3486,7 +3456,7 @@ class ReturnsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \OpenAPI\Client\Model\EmptyApiResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiNotFoundErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse
+     * @return \OpenAPI\Client\Model\EmptyApiResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse
      */
     public function submitReturnDecision($campaign_id, $order_id, $return_id, $submit_return_decision_request = null, string $contentType = self::contentTypes['submitReturnDecision'][0])
     {
@@ -3507,7 +3477,7 @@ class ReturnsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \OpenAPI\Client\Model\EmptyApiResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiNotFoundErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \OpenAPI\Client\Model\EmptyApiResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function submitReturnDecisionWithHttpInfo($campaign_id, $order_id, $return_id, $submit_return_decision_request = null, string $contentType = self::contentTypes['submitReturnDecision'][0])
     {
@@ -3545,37 +3515,37 @@ class ReturnsApi
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiNotFoundErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse',
                         $request,
                         $response,
                     );
                 case 420:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $request,
                         $response,
                     );
@@ -3614,7 +3584,7 @@ class ReturnsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3622,7 +3592,7 @@ class ReturnsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3630,7 +3600,7 @@ class ReturnsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3638,7 +3608,7 @@ class ReturnsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiNotFoundErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3646,7 +3616,7 @@ class ReturnsApi
                 case 420:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3654,7 +3624,7 @@ class ReturnsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

@@ -60,7 +60,6 @@ class CampaignDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'domain' => 'string',
         'id' => 'int',
-        'client_id' => 'int',
         'business' => '\OpenAPI\Client\Model\BusinessDTO',
         'placement_type' => '\OpenAPI\Client\Model\PlacementType',
         'api_availability' => '\OpenAPI\Client\Model\ApiAvailabilityStatusType'
@@ -76,7 +75,6 @@ class CampaignDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'domain' => null,
         'id' => 'int64',
-        'client_id' => 'int64',
         'business' => null,
         'placement_type' => null,
         'api_availability' => null
@@ -90,7 +88,6 @@ class CampaignDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'domain' => false,
         'id' => false,
-        'client_id' => false,
         'business' => false,
         'placement_type' => false,
         'api_availability' => false
@@ -184,7 +181,6 @@ class CampaignDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'domain' => 'domain',
         'id' => 'id',
-        'client_id' => 'clientId',
         'business' => 'business',
         'placement_type' => 'placementType',
         'api_availability' => 'apiAvailability'
@@ -198,7 +194,6 @@ class CampaignDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'domain' => 'setDomain',
         'id' => 'setId',
-        'client_id' => 'setClientId',
         'business' => 'setBusiness',
         'placement_type' => 'setPlacementType',
         'api_availability' => 'setApiAvailability'
@@ -212,7 +207,6 @@ class CampaignDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'domain' => 'getDomain',
         'id' => 'getId',
-        'client_id' => 'getClientId',
         'business' => 'getBusiness',
         'placement_type' => 'getPlacementType',
         'api_availability' => 'getApiAvailability'
@@ -277,7 +271,6 @@ class CampaignDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('domain', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
-        $this->setIfExists('client_id', $data ?? [], null);
         $this->setIfExists('business', $data ?? [], null);
         $this->setIfExists('placement_type', $data ?? [], null);
         $this->setIfExists('api_availability', $data ?? [], null);
@@ -384,35 +377,6 @@ class CampaignDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['id'] = $id;
-
-        return $this;
-    }
-
-    /**
-     * Gets client_id
-     *
-     * @return int|null
-     * @deprecated
-     */
-    public function getClientId()
-    {
-        return $this->container['client_id'];
-    }
-
-    /**
-     * Sets client_id
-     *
-     * @param int|null $client_id Идентификатор плательщика в Яндекс Балансе.
-     *
-     * @return self
-     * @deprecated
-     */
-    public function setClientId($client_id)
-    {
-        if (is_null($client_id)) {
-            throw new \InvalidArgumentException('non-nullable client_id cannot be null');
-        }
-        $this->container['client_id'] = $client_id;
 
         return $this;
     }

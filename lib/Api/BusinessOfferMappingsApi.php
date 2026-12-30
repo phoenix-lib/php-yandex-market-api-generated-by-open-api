@@ -151,7 +151,7 @@ class BusinessOfferMappingsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \OpenAPI\Client\Model\AddOffersToArchiveResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiNotFoundErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiLockedErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse
+     * @return \OpenAPI\Client\Model\AddOffersToArchiveResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedLockedErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse
      */
     public function addOffersToArchive($business_id, $add_offers_to_archive_request, string $contentType = self::contentTypes['addOffersToArchive'][0])
     {
@@ -170,7 +170,7 @@ class BusinessOfferMappingsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \OpenAPI\Client\Model\AddOffersToArchiveResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiNotFoundErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiLockedErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \OpenAPI\Client\Model\AddOffersToArchiveResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedLockedErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function addOffersToArchiveWithHttpInfo($business_id, $add_offers_to_archive_request, string $contentType = self::contentTypes['addOffersToArchive'][0])
     {
@@ -208,43 +208,43 @@ class BusinessOfferMappingsApi
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiNotFoundErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse',
                         $request,
                         $response,
                     );
                 case 420:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $request,
                         $response,
                     );
                 case 423:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiLockedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLockedErrorResponse',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $request,
                         $response,
                     );
@@ -283,7 +283,7 @@ class BusinessOfferMappingsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -291,7 +291,7 @@ class BusinessOfferMappingsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -299,7 +299,7 @@ class BusinessOfferMappingsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -307,7 +307,7 @@ class BusinessOfferMappingsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiNotFoundErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -315,7 +315,7 @@ class BusinessOfferMappingsApi
                 case 420:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -323,7 +323,7 @@ class BusinessOfferMappingsApi
                 case 423:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiLockedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLockedErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -331,7 +331,7 @@ class BusinessOfferMappingsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -548,7 +548,7 @@ class BusinessOfferMappingsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \OpenAPI\Client\Model\DeleteOffersResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiNotFoundErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiLockedErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse
+     * @return \OpenAPI\Client\Model\DeleteOffersResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedLockedErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse
      */
     public function deleteOffers($business_id, $delete_offers_request, string $contentType = self::contentTypes['deleteOffers'][0])
     {
@@ -567,7 +567,7 @@ class BusinessOfferMappingsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \OpenAPI\Client\Model\DeleteOffersResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiNotFoundErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiLockedErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \OpenAPI\Client\Model\DeleteOffersResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedLockedErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteOffersWithHttpInfo($business_id, $delete_offers_request, string $contentType = self::contentTypes['deleteOffers'][0])
     {
@@ -605,43 +605,43 @@ class BusinessOfferMappingsApi
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiNotFoundErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse',
                         $request,
                         $response,
                     );
                 case 420:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $request,
                         $response,
                     );
                 case 423:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiLockedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLockedErrorResponse',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $request,
                         $response,
                     );
@@ -680,7 +680,7 @@ class BusinessOfferMappingsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -688,7 +688,7 @@ class BusinessOfferMappingsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -696,7 +696,7 @@ class BusinessOfferMappingsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -704,7 +704,7 @@ class BusinessOfferMappingsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiNotFoundErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -712,7 +712,7 @@ class BusinessOfferMappingsApi
                 case 420:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -720,7 +720,7 @@ class BusinessOfferMappingsApi
                 case 423:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiLockedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLockedErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -728,7 +728,7 @@ class BusinessOfferMappingsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -945,7 +945,7 @@ class BusinessOfferMappingsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \OpenAPI\Client\Model\DeleteOffersFromArchiveResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiNotFoundErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiLockedErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse
+     * @return \OpenAPI\Client\Model\DeleteOffersFromArchiveResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedLockedErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse
      */
     public function deleteOffersFromArchive($business_id, $delete_offers_from_archive_request, string $contentType = self::contentTypes['deleteOffersFromArchive'][0])
     {
@@ -964,7 +964,7 @@ class BusinessOfferMappingsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \OpenAPI\Client\Model\DeleteOffersFromArchiveResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiNotFoundErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiLockedErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \OpenAPI\Client\Model\DeleteOffersFromArchiveResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedLockedErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function deleteOffersFromArchiveWithHttpInfo($business_id, $delete_offers_from_archive_request, string $contentType = self::contentTypes['deleteOffersFromArchive'][0])
     {
@@ -1002,43 +1002,43 @@ class BusinessOfferMappingsApi
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiNotFoundErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse',
                         $request,
                         $response,
                     );
                 case 420:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $request,
                         $response,
                     );
                 case 423:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiLockedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLockedErrorResponse',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $request,
                         $response,
                     );
@@ -1077,7 +1077,7 @@ class BusinessOfferMappingsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1085,7 +1085,7 @@ class BusinessOfferMappingsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1093,7 +1093,7 @@ class BusinessOfferMappingsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1101,7 +1101,7 @@ class BusinessOfferMappingsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiNotFoundErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1109,7 +1109,7 @@ class BusinessOfferMappingsApi
                 case 420:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1117,7 +1117,7 @@ class BusinessOfferMappingsApi
                 case 423:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiLockedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLockedErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1125,7 +1125,7 @@ class BusinessOfferMappingsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1342,7 +1342,7 @@ class BusinessOfferMappingsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \OpenAPI\Client\Model\GenerateOfferBarcodesResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiLockedErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse
+     * @return \OpenAPI\Client\Model\GenerateOfferBarcodesResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedLockedErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse
      */
     public function generateOfferBarcodes($business_id, $generate_offer_barcodes_request, string $contentType = self::contentTypes['generateOfferBarcodes'][0])
     {
@@ -1361,7 +1361,7 @@ class BusinessOfferMappingsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \OpenAPI\Client\Model\GenerateOfferBarcodesResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiLockedErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \OpenAPI\Client\Model\GenerateOfferBarcodesResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedLockedErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function generateOfferBarcodesWithHttpInfo($business_id, $generate_offer_barcodes_request, string $contentType = self::contentTypes['generateOfferBarcodes'][0])
     {
@@ -1399,37 +1399,37 @@ class BusinessOfferMappingsApi
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $request,
                         $response,
                     );
                 case 420:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $request,
                         $response,
                     );
                 case 423:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiLockedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLockedErrorResponse',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $request,
                         $response,
                     );
@@ -1468,7 +1468,7 @@ class BusinessOfferMappingsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1476,7 +1476,7 @@ class BusinessOfferMappingsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1484,7 +1484,7 @@ class BusinessOfferMappingsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1492,7 +1492,7 @@ class BusinessOfferMappingsApi
                 case 420:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1500,7 +1500,7 @@ class BusinessOfferMappingsApi
                 case 423:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiLockedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLockedErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1508,7 +1508,7 @@ class BusinessOfferMappingsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1728,7 +1728,7 @@ class BusinessOfferMappingsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \OpenAPI\Client\Model\GetOfferMappingsResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiNotFoundErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse
+     * @return \OpenAPI\Client\Model\GetOfferMappingsResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse
      */
     public function getOfferMappings($business_id, $page_token = null, $limit = 50, $language = null, $get_offer_mappings_request = null, string $contentType = self::contentTypes['getOfferMappings'][0])
     {
@@ -1750,7 +1750,7 @@ class BusinessOfferMappingsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \OpenAPI\Client\Model\GetOfferMappingsResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiNotFoundErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \OpenAPI\Client\Model\GetOfferMappingsResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function getOfferMappingsWithHttpInfo($business_id, $page_token = null, $limit = 50, $language = null, $get_offer_mappings_request = null, string $contentType = self::contentTypes['getOfferMappings'][0])
     {
@@ -1788,37 +1788,37 @@ class BusinessOfferMappingsApi
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiNotFoundErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse',
                         $request,
                         $response,
                     );
                 case 420:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $request,
                         $response,
                     );
@@ -1857,7 +1857,7 @@ class BusinessOfferMappingsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1865,7 +1865,7 @@ class BusinessOfferMappingsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1873,7 +1873,7 @@ class BusinessOfferMappingsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1881,7 +1881,7 @@ class BusinessOfferMappingsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiNotFoundErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1889,7 +1889,7 @@ class BusinessOfferMappingsApi
                 case 420:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1897,7 +1897,7 @@ class BusinessOfferMappingsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2154,7 +2154,7 @@ class BusinessOfferMappingsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \OpenAPI\Client\Model\UpdateOfferMappingsResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiNotFoundErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiLockedErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse
+     * @return \OpenAPI\Client\Model\UpdateOfferMappingsResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedLockedErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse
      */
     public function updateOfferMappings($business_id, $update_offer_mappings_request, $language = null, string $contentType = self::contentTypes['updateOfferMappings'][0])
     {
@@ -2174,7 +2174,7 @@ class BusinessOfferMappingsApi
      *
      * @throws \OpenAPI\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \OpenAPI\Client\Model\UpdateOfferMappingsResponse|\OpenAPI\Client\Model\ApiClientDataErrorResponse|\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiForbiddenErrorResponse|\OpenAPI\Client\Model\ApiNotFoundErrorResponse|\OpenAPI\Client\Model\ApiLimitErrorResponse|\OpenAPI\Client\Model\ApiLockedErrorResponse|\OpenAPI\Client\Model\ApiServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \OpenAPI\Client\Model\UpdateOfferMappingsResponse|\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse|\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse|\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse|\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse|\OpenAPI\Client\Model\ApiTypedLimitErrorResponse|\OpenAPI\Client\Model\ApiTypedLockedErrorResponse|\OpenAPI\Client\Model\ApiTypedServerErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function updateOfferMappingsWithHttpInfo($business_id, $update_offer_mappings_request, $language = null, string $contentType = self::contentTypes['updateOfferMappings'][0])
     {
@@ -2212,43 +2212,43 @@ class BusinessOfferMappingsApi
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiNotFoundErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse',
                         $request,
                         $response,
                     );
                 case 420:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $request,
                         $response,
                     );
                 case 423:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiLockedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLockedErrorResponse',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $request,
                         $response,
                     );
@@ -2287,7 +2287,7 @@ class BusinessOfferMappingsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiClientDataErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedClientDataErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2295,7 +2295,7 @@ class BusinessOfferMappingsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiUnauthorizedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedUnauthorizedErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2303,7 +2303,7 @@ class BusinessOfferMappingsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiForbiddenErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedForbiddenErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2311,7 +2311,7 @@ class BusinessOfferMappingsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiNotFoundErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedNotFoundErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2319,7 +2319,7 @@ class BusinessOfferMappingsApi
                 case 420:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiLimitErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLimitErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2327,7 +2327,7 @@ class BusinessOfferMappingsApi
                 case 423:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiLockedErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedLockedErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2335,7 +2335,7 @@ class BusinessOfferMappingsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\OpenAPI\Client\Model\ApiServerErrorResponse',
+                        '\OpenAPI\Client\Model\ApiTypedServerErrorResponse',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

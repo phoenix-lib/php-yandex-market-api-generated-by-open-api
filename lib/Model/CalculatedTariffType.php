@@ -33,7 +33,7 @@ use \OpenAPI\Client\ObjectSerializer;
  * CalculatedTariffType Class Doc Comment
  *
  * @category Class
- * @description Услуга Маркета:  * &#x60;AGENCY_COMMISSION&#x60; — прием платежа покупателя.  * &#x60;PAYMENT_TRANSFER&#x60; — перевод платежа покупателя.  * &#x60;FEE&#x60; — размещение товара на Маркете.  * &#x60;DELIVERY_TO_CUSTOMER&#x60; — доставка покупателю.  * &#x60;CROSSREGIONAL_DELIVERY&#x60; — доставка в федеральный округ, город или населенный пункт.  * &#x60;EXPRESS_DELIVERY&#x60; — экспресс-доставка покупателю.  * &#x60;SORTING&#x60; — обработка заказа.  * &#x60;MIDDLE_MILE&#x60; — средняя миля.  * &#x60;ITEM_BOOKING&#x60; — бронирование товара.  Подробнее об услугах Маркета читайте [в Справке Маркета для продавцов](https://yandex.ru/support/marketplace/introduction/rates/index.html).
+ * @description Услуга Маркета:  * &#x60;AGENCY_COMMISSION&#x60; — прием платежа покупателя.  * &#x60;PAYMENT_TRANSFER&#x60; — перевод платежа покупателя.  * &#x60;FEE&#x60; — размещение товара на Маркете.  * &#x60;DELIVERY_TO_CUSTOMER&#x60; — доставка покупателю.  * &#x60;CROSSREGIONAL_DELIVERY&#x60; — доставка в федеральный округ, город или населенный пункт.  * &#x60;EXPRESS_DELIVERY&#x60; — экспресс-доставка покупателю.  * &#x60;SORTING&#x60; — обработка заказа.  * &#x60;ORDER_ASSEMBLY&#x60; — сборка и распределение заказов.  * &#x60;MIDDLE_MILE&#x60; — средняя миля.  * &#x60;ITEM_BOOKING&#x60; — бронирование товара.  Подробнее об услугах Маркета читайте [в Справке Маркета для продавцов](https://yandex.ru/support/marketplace/introduction/rates/index.html).
  * @package  OpenAPI\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -57,6 +57,8 @@ class CalculatedTariffType
 
     public const SORTING = 'SORTING';
 
+    public const ORDER_ASSEMBLY = 'ORDER_ASSEMBLY';
+
     public const MIDDLE_MILE = 'MIDDLE_MILE';
 
     public const ITEM_BOOKING = 'ITEM_BOOKING';
@@ -75,6 +77,7 @@ class CalculatedTariffType
             self::CROSSREGIONAL_DELIVERY,
             self::EXPRESS_DELIVERY,
             self::SORTING,
+            self::ORDER_ASSEMBLY,
             self::MIDDLE_MILE,
             self::ITEM_BOOKING
         ];

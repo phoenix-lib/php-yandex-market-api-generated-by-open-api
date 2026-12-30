@@ -423,7 +423,7 @@ class CalculateTariffsOfferDTO implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets price
      *
-     * @param float $price Цена товара в рублях.
+     * @param float $price Цена товара в валюте расчета.
      *
      * @return self
      */

@@ -59,8 +59,6 @@ class GenerateUnitedMarketplaceServicesReportRequest implements ModelInterface, 
       */
     protected static $openAPITypes = [
         'business_id' => 'int',
-        'date_time_from' => '\DateTime',
-        'date_time_to' => '\DateTime',
         'date_from' => '\DateTime',
         'date_to' => '\DateTime',
         'year_from' => 'int',
@@ -81,8 +79,6 @@ class GenerateUnitedMarketplaceServicesReportRequest implements ModelInterface, 
       */
     protected static $openAPIFormats = [
         'business_id' => 'int64',
-        'date_time_from' => 'date-time',
-        'date_time_to' => 'date-time',
         'date_from' => 'date',
         'date_to' => 'date',
         'year_from' => 'int32',
@@ -101,8 +97,6 @@ class GenerateUnitedMarketplaceServicesReportRequest implements ModelInterface, 
       */
     protected static array $openAPINullables = [
         'business_id' => false,
-        'date_time_from' => false,
-        'date_time_to' => false,
         'date_from' => false,
         'date_to' => false,
         'year_from' => false,
@@ -201,8 +195,6 @@ class GenerateUnitedMarketplaceServicesReportRequest implements ModelInterface, 
      */
     protected static $attributeMap = [
         'business_id' => 'businessId',
-        'date_time_from' => 'dateTimeFrom',
-        'date_time_to' => 'dateTimeTo',
         'date_from' => 'dateFrom',
         'date_to' => 'dateTo',
         'year_from' => 'yearFrom',
@@ -221,8 +213,6 @@ class GenerateUnitedMarketplaceServicesReportRequest implements ModelInterface, 
      */
     protected static $setters = [
         'business_id' => 'setBusinessId',
-        'date_time_from' => 'setDateTimeFrom',
-        'date_time_to' => 'setDateTimeTo',
         'date_from' => 'setDateFrom',
         'date_to' => 'setDateTo',
         'year_from' => 'setYearFrom',
@@ -241,8 +231,6 @@ class GenerateUnitedMarketplaceServicesReportRequest implements ModelInterface, 
      */
     protected static $getters = [
         'business_id' => 'getBusinessId',
-        'date_time_from' => 'getDateTimeFrom',
-        'date_time_to' => 'getDateTimeTo',
         'date_from' => 'getDateFrom',
         'date_to' => 'getDateTo',
         'year_from' => 'getYearFrom',
@@ -312,8 +300,6 @@ class GenerateUnitedMarketplaceServicesReportRequest implements ModelInterface, 
     public function __construct(?array $data = null)
     {
         $this->setIfExists('business_id', $data ?? [], null);
-        $this->setIfExists('date_time_from', $data ?? [], null);
-        $this->setIfExists('date_time_to', $data ?? [], null);
         $this->setIfExists('date_from', $data ?? [], null);
         $this->setIfExists('date_to', $data ?? [], null);
         $this->setIfExists('year_from', $data ?? [], null);
@@ -430,64 +416,6 @@ class GenerateUnitedMarketplaceServicesReportRequest implements ModelInterface, 
         }
 
         $this->container['business_id'] = $business_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets date_time_from
-     *
-     * @return \DateTime|null
-     * @deprecated
-     */
-    public function getDateTimeFrom()
-    {
-        return $this->container['date_time_from'];
-    }
-
-    /**
-     * Sets date_time_from
-     *
-     * @param \DateTime|null $date_time_from Начало периода, включительно.
-     *
-     * @return self
-     * @deprecated
-     */
-    public function setDateTimeFrom($date_time_from)
-    {
-        if (is_null($date_time_from)) {
-            throw new \InvalidArgumentException('non-nullable date_time_from cannot be null');
-        }
-        $this->container['date_time_from'] = $date_time_from;
-
-        return $this;
-    }
-
-    /**
-     * Gets date_time_to
-     *
-     * @return \DateTime|null
-     * @deprecated
-     */
-    public function getDateTimeTo()
-    {
-        return $this->container['date_time_to'];
-    }
-
-    /**
-     * Sets date_time_to
-     *
-     * @param \DateTime|null $date_time_to Конец периода, включительно. Максимальный период — 3 месяца.
-     *
-     * @return self
-     * @deprecated
-     */
-    public function setDateTimeTo($date_time_to)
-    {
-        if (is_null($date_time_to)) {
-            throw new \InvalidArgumentException('non-nullable date_time_to cannot be null');
-        }
-        $this->container['date_time_to'] = $date_time_to;
 
         return $this;
     }

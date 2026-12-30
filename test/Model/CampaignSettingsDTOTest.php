@@ -80,6 +80,15 @@ class CampaignSettingsDTOTest extends TestCase
     }
 
     /**
+     * Test attribute "taxation"
+     */
+    public function testPropertyTaxation()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "country_region"
      */
     public function testPropertyCountryRegion()
@@ -92,33 +101,6 @@ class CampaignSettingsDTOTest extends TestCase
      * Test attribute "shop_name"
      */
     public function testPropertyShopName()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "show_in_context"
-     */
-    public function testPropertyShowInContext()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "show_in_premium"
-     */
-    public function testPropertyShowInPremium()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "use_open_stat"
-     */
-    public function testPropertyUseOpenStat()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

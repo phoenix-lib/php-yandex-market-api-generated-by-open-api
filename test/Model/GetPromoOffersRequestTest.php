@@ -89,15 +89,6 @@ class GetPromoOffersRequestTest extends TestCase
     }
 
     /**
-     * Test attribute "status_type"
-     */
-    public function testPropertyStatusType()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "statuses"
      */
     public function testPropertyStatuses()

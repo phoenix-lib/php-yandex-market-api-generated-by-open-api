@@ -59,7 +59,6 @@ class BusinessOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPITypes = [
         'order_id' => 'int',
-        'campaign_id' => 'int',
         'status' => '\OpenAPI\Client\Model\OrderStatusType',
         'substatus' => '\OpenAPI\Client\Model\OrderSubstatusType',
         'creation_date' => '\DateTime',
@@ -68,6 +67,7 @@ class BusinessOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'fake' => 'bool',
         'items' => '\OpenAPI\Client\Model\BusinessOrderItemDTO[]',
         'delivery' => '\OpenAPI\Client\Model\BusinessOrderDeliveryDTO',
+        'campaign_id' => 'int',
         'program_type' => '\OpenAPI\Client\Model\SellingProgramType',
         'external_order_id' => 'string',
         'update_date' => '\DateTime',
@@ -88,7 +88,6 @@ class BusinessOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPIFormats = [
         'order_id' => 'int64',
-        'campaign_id' => 'int64',
         'status' => null,
         'substatus' => null,
         'creation_date' => 'date-time',
@@ -97,6 +96,7 @@ class BusinessOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'fake' => null,
         'items' => null,
         'delivery' => null,
+        'campaign_id' => 'int64',
         'program_type' => null,
         'external_order_id' => null,
         'update_date' => 'date-time',
@@ -115,7 +115,6 @@ class BusinessOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static array $openAPINullables = [
         'order_id' => false,
-        'campaign_id' => false,
         'status' => false,
         'substatus' => false,
         'creation_date' => false,
@@ -124,6 +123,7 @@ class BusinessOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'fake' => false,
         'items' => false,
         'delivery' => false,
+        'campaign_id' => false,
         'program_type' => false,
         'external_order_id' => false,
         'update_date' => false,
@@ -222,7 +222,6 @@ class BusinessOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'order_id' => 'orderId',
-        'campaign_id' => 'campaignId',
         'status' => 'status',
         'substatus' => 'substatus',
         'creation_date' => 'creationDate',
@@ -231,6 +230,7 @@ class BusinessOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'fake' => 'fake',
         'items' => 'items',
         'delivery' => 'delivery',
+        'campaign_id' => 'campaignId',
         'program_type' => 'programType',
         'external_order_id' => 'externalOrderId',
         'update_date' => 'updateDate',
@@ -249,7 +249,6 @@ class BusinessOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'order_id' => 'setOrderId',
-        'campaign_id' => 'setCampaignId',
         'status' => 'setStatus',
         'substatus' => 'setSubstatus',
         'creation_date' => 'setCreationDate',
@@ -258,6 +257,7 @@ class BusinessOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'fake' => 'setFake',
         'items' => 'setItems',
         'delivery' => 'setDelivery',
+        'campaign_id' => 'setCampaignId',
         'program_type' => 'setProgramType',
         'external_order_id' => 'setExternalOrderId',
         'update_date' => 'setUpdateDate',
@@ -276,7 +276,6 @@ class BusinessOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'order_id' => 'getOrderId',
-        'campaign_id' => 'getCampaignId',
         'status' => 'getStatus',
         'substatus' => 'getSubstatus',
         'creation_date' => 'getCreationDate',
@@ -285,6 +284,7 @@ class BusinessOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'fake' => 'getFake',
         'items' => 'getItems',
         'delivery' => 'getDelivery',
+        'campaign_id' => 'getCampaignId',
         'program_type' => 'getProgramType',
         'external_order_id' => 'getExternalOrderId',
         'update_date' => 'getUpdateDate',
@@ -354,7 +354,6 @@ class BusinessOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     public function __construct(?array $data = null)
     {
         $this->setIfExists('order_id', $data ?? [], null);
-        $this->setIfExists('campaign_id', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
         $this->setIfExists('substatus', $data ?? [], null);
         $this->setIfExists('creation_date', $data ?? [], null);
@@ -363,6 +362,7 @@ class BusinessOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('fake', $data ?? [], null);
         $this->setIfExists('items', $data ?? [], null);
         $this->setIfExists('delivery', $data ?? [], null);
+        $this->setIfExists('campaign_id', $data ?? [], null);
         $this->setIfExists('program_type', $data ?? [], null);
         $this->setIfExists('external_order_id', $data ?? [], null);
         $this->setIfExists('update_date', $data ?? [], null);
@@ -404,13 +404,6 @@ class BusinessOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['order_id'] === null) {
             $invalidProperties[] = "'order_id' can't be null";
         }
-        if ($this->container['campaign_id'] === null) {
-            $invalidProperties[] = "'campaign_id' can't be null";
-        }
-        if (($this->container['campaign_id'] < 1)) {
-            $invalidProperties[] = "invalid value for 'campaign_id', must be bigger than or equal to 1.";
-        }
-
         if ($this->container['status'] === null) {
             $invalidProperties[] = "'status' can't be null";
         }
@@ -435,6 +428,10 @@ class BusinessOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['delivery'] === null) {
             $invalidProperties[] = "'delivery' can't be null";
         }
+        if (!is_null($this->container['campaign_id']) && ($this->container['campaign_id'] < 1)) {
+            $invalidProperties[] = "invalid value for 'campaign_id', must be bigger than or equal to 1.";
+        }
+
         if (!is_null($this->container['external_order_id']) && (mb_strlen($this->container['external_order_id']) < 1)) {
             $invalidProperties[] = "invalid value for 'external_order_id', the character length must be bigger than or equal to 1.";
         }
@@ -477,38 +474,6 @@ class BusinessOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable order_id cannot be null');
         }
         $this->container['order_id'] = $order_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets campaign_id
-     *
-     * @return int
-     */
-    public function getCampaignId()
-    {
-        return $this->container['campaign_id'];
-    }
-
-    /**
-     * Sets campaign_id
-     *
-     * @param int $campaign_id Идентификатор кампании (магазина) — технический идентификатор, который представляет ваш магазин в системе Яндекс Маркета при работе через API. Он однозначно связывается с вашим магазином, но предназначен только для автоматизированного взаимодействия.  Его можно узнать с помощью запроса [GET v2/campaigns](../../reference/campaigns/getCampaigns.md) или найти в кабинете продавца на Маркете. Нажмите на иконку вашего аккаунта → **Настройки** и в меню слева выберите **API и модули**:  * блок **Идентификатор кампании**; * вкладка **Лог запросов** → выпадающий список в блоке **Показывать логи**.  ⚠️ Не путайте его с: - идентификатором магазина, который отображается в личном кабинете продавца; - рекламными кампаниями.
-     *
-     * @return self
-     */
-    public function setCampaignId($campaign_id)
-    {
-        if (is_null($campaign_id)) {
-            throw new \InvalidArgumentException('non-nullable campaign_id cannot be null');
-        }
-
-        if (($campaign_id < 1)) {
-            throw new \InvalidArgumentException('invalid value for $campaign_id when calling BusinessOrderDTO., must be bigger than or equal to 1.');
-        }
-
-        $this->container['campaign_id'] = $campaign_id;
 
         return $this;
     }
@@ -725,6 +690,38 @@ class BusinessOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable delivery cannot be null');
         }
         $this->container['delivery'] = $delivery;
+
+        return $this;
+    }
+
+    /**
+     * Gets campaign_id
+     *
+     * @return int|null
+     */
+    public function getCampaignId()
+    {
+        return $this->container['campaign_id'];
+    }
+
+    /**
+     * Sets campaign_id
+     *
+     * @param int|null $campaign_id Идентификатор кампании (магазина) — технический идентификатор, который представляет ваш магазин в системе Яндекс Маркета при работе через API. Он однозначно связывается с вашим магазином, но предназначен только для автоматизированного взаимодействия.  Его можно узнать с помощью запроса [GET v2/campaigns](../../reference/campaigns/getCampaigns.md) или найти в кабинете продавца на Маркете. Нажмите на иконку вашего аккаунта → **Настройки** и в меню слева выберите **API и модули**:  * блок **Идентификатор кампании**; * вкладка **Лог запросов** → выпадающий список в блоке **Показывать логи**.  ⚠️ Не путайте его с: - идентификатором магазина, который отображается в личном кабинете продавца; - рекламными кампаниями.
+     *
+     * @return self
+     */
+    public function setCampaignId($campaign_id)
+    {
+        if (is_null($campaign_id)) {
+            throw new \InvalidArgumentException('non-nullable campaign_id cannot be null');
+        }
+
+        if (($campaign_id < 1)) {
+            throw new \InvalidArgumentException('invalid value for $campaign_id when calling BusinessOrderDTO., must be bigger than or equal to 1.');
+        }
+
+        $this->container['campaign_id'] = $campaign_id;
 
         return $this;
     }

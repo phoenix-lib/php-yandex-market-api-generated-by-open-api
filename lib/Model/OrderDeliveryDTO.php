@@ -61,11 +61,11 @@ class OrderDeliveryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'type' => '\OpenAPI\Client\Model\OrderDeliveryType',
         'service_name' => 'string',
         'delivery_partner_type' => '\OpenAPI\Client\Model\OrderDeliveryPartnerType',
-        'dates' => '\OpenAPI\Client\Model\OrderDeliveryDatesDTO',
         'delivery_service_id' => 'int',
         'id' => 'string',
         'price' => 'float',
         'courier' => '\OpenAPI\Client\Model\OrderCourierDTO',
+        'dates' => '\OpenAPI\Client\Model\OrderDeliveryDatesDTO',
         'region' => '\OpenAPI\Client\Model\RegionDTO',
         'address' => '\OpenAPI\Client\Model\OrderDeliveryAddressDTO',
         'vat' => '\OpenAPI\Client\Model\OrderVatType',
@@ -93,11 +93,11 @@ class OrderDeliveryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'type' => null,
         'service_name' => null,
         'delivery_partner_type' => null,
-        'dates' => null,
         'delivery_service_id' => 'int64',
         'id' => null,
         'price' => null,
         'courier' => null,
+        'dates' => null,
         'region' => null,
         'address' => null,
         'vat' => null,
@@ -123,11 +123,11 @@ class OrderDeliveryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'type' => false,
         'service_name' => false,
         'delivery_partner_type' => false,
-        'dates' => false,
         'delivery_service_id' => false,
         'id' => false,
         'price' => false,
         'courier' => false,
+        'dates' => false,
         'region' => false,
         'address' => false,
         'vat' => false,
@@ -233,11 +233,11 @@ class OrderDeliveryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'type' => 'type',
         'service_name' => 'serviceName',
         'delivery_partner_type' => 'deliveryPartnerType',
-        'dates' => 'dates',
         'delivery_service_id' => 'deliveryServiceId',
         'id' => 'id',
         'price' => 'price',
         'courier' => 'courier',
+        'dates' => 'dates',
         'region' => 'region',
         'address' => 'address',
         'vat' => 'vat',
@@ -263,11 +263,11 @@ class OrderDeliveryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'type' => 'setType',
         'service_name' => 'setServiceName',
         'delivery_partner_type' => 'setDeliveryPartnerType',
-        'dates' => 'setDates',
         'delivery_service_id' => 'setDeliveryServiceId',
         'id' => 'setId',
         'price' => 'setPrice',
         'courier' => 'setCourier',
+        'dates' => 'setDates',
         'region' => 'setRegion',
         'address' => 'setAddress',
         'vat' => 'setVat',
@@ -293,11 +293,11 @@ class OrderDeliveryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'type' => 'getType',
         'service_name' => 'getServiceName',
         'delivery_partner_type' => 'getDeliveryPartnerType',
-        'dates' => 'getDates',
         'delivery_service_id' => 'getDeliveryServiceId',
         'id' => 'getId',
         'price' => 'getPrice',
         'courier' => 'getCourier',
+        'dates' => 'getDates',
         'region' => 'getRegion',
         'address' => 'getAddress',
         'vat' => 'getVat',
@@ -374,11 +374,11 @@ class OrderDeliveryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('type', $data ?? [], null);
         $this->setIfExists('service_name', $data ?? [], null);
         $this->setIfExists('delivery_partner_type', $data ?? [], null);
-        $this->setIfExists('dates', $data ?? [], null);
         $this->setIfExists('delivery_service_id', $data ?? [], null);
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('price', $data ?? [], null);
         $this->setIfExists('courier', $data ?? [], null);
+        $this->setIfExists('dates', $data ?? [], null);
         $this->setIfExists('region', $data ?? [], null);
         $this->setIfExists('address', $data ?? [], null);
         $this->setIfExists('vat', $data ?? [], null);
@@ -430,9 +430,6 @@ class OrderDeliveryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['delivery_partner_type'] === null) {
             $invalidProperties[] = "'delivery_partner_type' can't be null";
-        }
-        if ($this->container['dates'] === null) {
-            $invalidProperties[] = "'dates' can't be null";
         }
         if ($this->container['delivery_service_id'] === null) {
             $invalidProperties[] = "'delivery_service_id' can't be null";
@@ -542,33 +539,6 @@ class OrderDeliveryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets dates
-     *
-     * @return \OpenAPI\Client\Model\OrderDeliveryDatesDTO
-     */
-    public function getDates()
-    {
-        return $this->container['dates'];
-    }
-
-    /**
-     * Sets dates
-     *
-     * @param \OpenAPI\Client\Model\OrderDeliveryDatesDTO $dates dates
-     *
-     * @return self
-     */
-    public function setDates($dates)
-    {
-        if (is_null($dates)) {
-            throw new \InvalidArgumentException('non-nullable dates cannot be null');
-        }
-        $this->container['dates'] = $dates;
-
-        return $this;
-    }
-
-    /**
      * Gets delivery_service_id
      *
      * @return int
@@ -609,7 +579,7 @@ class OrderDeliveryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets id
      *
-     * @param string|null $id Идентификатор доставки, присвоенный магазином.  Указывается, только если магазин передал данный идентификатор в ответе на запрос методом `POST cart`.
+     * @param string|null $id {% note warning \"Параметр устарел и будет отключен 05.10.2026.\" %}     {% endnote %}  Идентификатор доставки, присвоенный магазином.  Указывается, только если магазин передал данный идентификатор в ответе на запрос методом `POST cart`.
      *
      * @return self
      * @deprecated
@@ -638,7 +608,7 @@ class OrderDeliveryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets price
      *
-     * @param float|null $price {% note warning \"Стоимость доставки смотрите в параметре `deliveryTotal`.\" %}     {% endnote %}  Стоимость доставки в валюте заказа.
+     * @param float|null $price {% note warning \"Параметр устарел и будет отключен 05.10.2026.\" %}  Стоимость доставки смотрите в параметре `deliveryTotal`.  {% endnote %}  Стоимость доставки в валюте заказа.
      *
      * @return self
      * @deprecated
@@ -676,6 +646,33 @@ class OrderDeliveryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable courier cannot be null');
         }
         $this->container['courier'] = $courier;
+
+        return $this;
+    }
+
+    /**
+     * Gets dates
+     *
+     * @return \OpenAPI\Client\Model\OrderDeliveryDatesDTO|null
+     */
+    public function getDates()
+    {
+        return $this->container['dates'];
+    }
+
+    /**
+     * Sets dates
+     *
+     * @param \OpenAPI\Client\Model\OrderDeliveryDatesDTO|null $dates dates
+     *
+     * @return self
+     */
+    public function setDates($dates)
+    {
+        if (is_null($dates)) {
+            throw new \InvalidArgumentException('non-nullable dates cannot be null');
+        }
+        $this->container['dates'] = $dates;
 
         return $this;
     }

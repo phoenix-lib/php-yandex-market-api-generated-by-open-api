@@ -120,6 +120,18 @@ class PricesApiTest extends TestCase
     }
 
     /**
+     * Test case for updateOfferPrices
+     *
+     * Установка общих цен и цен в отдельных магазинах.
+     *
+     */
+    public function testUpdateOfferPrices()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for updatePrices
      *
      * Установка цен на товары в конкретном магазине.

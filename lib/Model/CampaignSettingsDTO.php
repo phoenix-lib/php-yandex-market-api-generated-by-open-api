@@ -58,11 +58,9 @@ class CampaignSettingsDTO implements ModelInterface, ArrayAccess, \JsonSerializa
       * @var string[]
       */
     protected static $openAPITypes = [
+        'taxation' => '\OpenAPI\Client\Model\TaxationInfoDTO',
         'country_region' => 'int',
         'shop_name' => 'string',
-        'show_in_context' => 'bool',
-        'show_in_premium' => 'bool',
-        'use_open_stat' => 'bool',
         'local_region' => '\OpenAPI\Client\Model\CampaignSettingsLocalRegionDTO'
     ];
 
@@ -74,11 +72,9 @@ class CampaignSettingsDTO implements ModelInterface, ArrayAccess, \JsonSerializa
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'taxation' => null,
         'country_region' => 'int64',
         'shop_name' => null,
-        'show_in_context' => null,
-        'show_in_premium' => null,
-        'use_open_stat' => null,
         'local_region' => null
     ];
 
@@ -88,11 +84,9 @@ class CampaignSettingsDTO implements ModelInterface, ArrayAccess, \JsonSerializa
       * @var boolean[]
       */
     protected static array $openAPINullables = [
+        'taxation' => false,
         'country_region' => false,
         'shop_name' => false,
-        'show_in_context' => false,
-        'show_in_premium' => false,
-        'use_open_stat' => false,
         'local_region' => false
     ];
 
@@ -182,11 +176,9 @@ class CampaignSettingsDTO implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $attributeMap = [
+        'taxation' => 'taxation',
         'country_region' => 'countryRegion',
         'shop_name' => 'shopName',
-        'show_in_context' => 'showInContext',
-        'show_in_premium' => 'showInPremium',
-        'use_open_stat' => 'useOpenStat',
         'local_region' => 'localRegion'
     ];
 
@@ -196,11 +188,9 @@ class CampaignSettingsDTO implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $setters = [
+        'taxation' => 'setTaxation',
         'country_region' => 'setCountryRegion',
         'shop_name' => 'setShopName',
-        'show_in_context' => 'setShowInContext',
-        'show_in_premium' => 'setShowInPremium',
-        'use_open_stat' => 'setUseOpenStat',
         'local_region' => 'setLocalRegion'
     ];
 
@@ -210,11 +200,9 @@ class CampaignSettingsDTO implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $getters = [
+        'taxation' => 'getTaxation',
         'country_region' => 'getCountryRegion',
         'shop_name' => 'getShopName',
-        'show_in_context' => 'getShowInContext',
-        'show_in_premium' => 'getShowInPremium',
-        'use_open_stat' => 'getUseOpenStat',
         'local_region' => 'getLocalRegion'
     ];
 
@@ -275,11 +263,9 @@ class CampaignSettingsDTO implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     public function __construct(?array $data = null)
     {
+        $this->setIfExists('taxation', $data ?? [], null);
         $this->setIfExists('country_region', $data ?? [], null);
         $this->setIfExists('shop_name', $data ?? [], null);
-        $this->setIfExists('show_in_context', $data ?? [], null);
-        $this->setIfExists('show_in_premium', $data ?? [], null);
-        $this->setIfExists('use_open_stat', $data ?? [], null);
         $this->setIfExists('local_region', $data ?? [], null);
     }
 
@@ -310,6 +296,9 @@ class CampaignSettingsDTO implements ModelInterface, ArrayAccess, \JsonSerializa
     {
         $invalidProperties = [];
 
+        if ($this->container['taxation'] === null) {
+            $invalidProperties[] = "'taxation' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -324,6 +313,33 @@ class CampaignSettingsDTO implements ModelInterface, ArrayAccess, \JsonSerializa
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets taxation
+     *
+     * @return \OpenAPI\Client\Model\TaxationInfoDTO
+     */
+    public function getTaxation()
+    {
+        return $this->container['taxation'];
+    }
+
+    /**
+     * Sets taxation
+     *
+     * @param \OpenAPI\Client\Model\TaxationInfoDTO $taxation taxation
+     *
+     * @return self
+     */
+    public function setTaxation($taxation)
+    {
+        if (is_null($taxation)) {
+            throw new \InvalidArgumentException('non-nullable taxation cannot be null');
+        }
+        $this->container['taxation'] = $taxation;
+
+        return $this;
+    }
 
     /**
      * Gets country_region
@@ -375,93 +391,6 @@ class CampaignSettingsDTO implements ModelInterface, ArrayAccess, \JsonSerializa
             throw new \InvalidArgumentException('non-nullable shop_name cannot be null');
         }
         $this->container['shop_name'] = $shop_name;
-
-        return $this;
-    }
-
-    /**
-     * Gets show_in_context
-     *
-     * @return bool|null
-     * @deprecated
-     */
-    public function getShowInContext()
-    {
-        return $this->container['show_in_context'];
-    }
-
-    /**
-     * Sets show_in_context
-     *
-     * @param bool|null $show_in_context Признак размещения магазина на сайтах партнеров Яндекс Дистрибуции. Возможные значения: * `false` — магазин не размещен на сайтах партнеров Яндекс Дистрибуции. * `true` — магазин размещен на сайтах партнеров Яндекс Дистрибуции.
-     *
-     * @return self
-     * @deprecated
-     */
-    public function setShowInContext($show_in_context)
-    {
-        if (is_null($show_in_context)) {
-            throw new \InvalidArgumentException('non-nullable show_in_context cannot be null');
-        }
-        $this->container['show_in_context'] = $show_in_context;
-
-        return $this;
-    }
-
-    /**
-     * Gets show_in_premium
-     *
-     * @return bool|null
-     * @deprecated
-     */
-    public function getShowInPremium()
-    {
-        return $this->container['show_in_premium'];
-    }
-
-    /**
-     * Sets show_in_premium
-     *
-     * @param bool|null $show_in_premium Признак показа предложений магазина в блоке над результатами поиска (cпецразмещение). Возможные значения: * `false` — предложения не показываются в блоке cпецразмещения. * `true` — предложения показываются в блоке cпецразмещения.
-     *
-     * @return self
-     * @deprecated
-     */
-    public function setShowInPremium($show_in_premium)
-    {
-        if (is_null($show_in_premium)) {
-            throw new \InvalidArgumentException('non-nullable show_in_premium cannot be null');
-        }
-        $this->container['show_in_premium'] = $show_in_premium;
-
-        return $this;
-    }
-
-    /**
-     * Gets use_open_stat
-     *
-     * @return bool|null
-     * @deprecated
-     */
-    public function getUseOpenStat()
-    {
-        return $this->container['use_open_stat'];
-    }
-
-    /**
-     * Sets use_open_stat
-     *
-     * @param bool|null $use_open_stat Признак использования внешней интернет-статистики. Возможные значения: * `false` — внешняя интернет-статистика не используется. * `true` — внешняя интернет-статистика используется.
-     *
-     * @return self
-     * @deprecated
-     */
-    public function setUseOpenStat($use_open_stat)
-    {
-        if (is_null($use_open_stat)) {
-            throw new \InvalidArgumentException('non-nullable use_open_stat cannot be null');
-        }
-        $this->container['use_open_stat'] = $use_open_stat;
 
         return $this;
     }

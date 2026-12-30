@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * ReportStatusTypeTest Class Doc Comment
  *
  * @category    Class
- * @description Статус генерации:  * &#x60;PENDING&#x60; — ожидает генерации. * &#x60;PROCESSING&#x60; — генерируется. * &#x60;FAILED&#x60; — во время генерации произошла ошибка. * &#x60;DONE&#x60; — отчет или документ готов.
+ * @description Статус генерации:  * &#x60;PENDING&#x60; — ожидает генерации. * &#x60;PROCESSING&#x60; — генерируется. * &#x60;FAILED&#x60; — во время генерации произошла ошибка. * &#x60;DONE&#x60; — генерация завершена.
  * @package     OpenAPI\Client
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech

@@ -59,8 +59,6 @@ class QuarantineOfferDTO implements ModelInterface, ArrayAccess, \JsonSerializab
       */
     protected static $openAPITypes = [
         'offer_id' => 'string',
-        'current_price' => '\OpenAPI\Client\Model\BasePriceDTO',
-        'last_valid_price' => '\OpenAPI\Client\Model\BasePriceDTO',
         'verdicts' => '\OpenAPI\Client\Model\PriceQuarantineVerdictDTO[]'
     ];
 
@@ -73,8 +71,6 @@ class QuarantineOfferDTO implements ModelInterface, ArrayAccess, \JsonSerializab
       */
     protected static $openAPIFormats = [
         'offer_id' => null,
-        'current_price' => null,
-        'last_valid_price' => null,
         'verdicts' => null
     ];
 
@@ -85,8 +81,6 @@ class QuarantineOfferDTO implements ModelInterface, ArrayAccess, \JsonSerializab
       */
     protected static array $openAPINullables = [
         'offer_id' => false,
-        'current_price' => false,
-        'last_valid_price' => false,
         'verdicts' => true
     ];
 
@@ -177,8 +171,6 @@ class QuarantineOfferDTO implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $attributeMap = [
         'offer_id' => 'offerId',
-        'current_price' => 'currentPrice',
-        'last_valid_price' => 'lastValidPrice',
         'verdicts' => 'verdicts'
     ];
 
@@ -189,8 +181,6 @@ class QuarantineOfferDTO implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $setters = [
         'offer_id' => 'setOfferId',
-        'current_price' => 'setCurrentPrice',
-        'last_valid_price' => 'setLastValidPrice',
         'verdicts' => 'setVerdicts'
     ];
 
@@ -201,8 +191,6 @@ class QuarantineOfferDTO implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $getters = [
         'offer_id' => 'getOfferId',
-        'current_price' => 'getCurrentPrice',
-        'last_valid_price' => 'getLastValidPrice',
         'verdicts' => 'getVerdicts'
     ];
 
@@ -264,8 +252,6 @@ class QuarantineOfferDTO implements ModelInterface, ArrayAccess, \JsonSerializab
     public function __construct(?array $data = null)
     {
         $this->setIfExists('offer_id', $data ?? [], null);
-        $this->setIfExists('current_price', $data ?? [], null);
-        $this->setIfExists('last_valid_price', $data ?? [], null);
         $this->setIfExists('verdicts', $data ?? [], null);
     }
 
@@ -360,60 +346,6 @@ class QuarantineOfferDTO implements ModelInterface, ArrayAccess, \JsonSerializab
         }
 
         $this->container['offer_id'] = $offer_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets current_price
-     *
-     * @return \OpenAPI\Client\Model\BasePriceDTO|null
-     */
-    public function getCurrentPrice()
-    {
-        return $this->container['current_price'];
-    }
-
-    /**
-     * Sets current_price
-     *
-     * @param \OpenAPI\Client\Model\BasePriceDTO|null $current_price current_price
-     *
-     * @return self
-     */
-    public function setCurrentPrice($current_price)
-    {
-        if (is_null($current_price)) {
-            throw new \InvalidArgumentException('non-nullable current_price cannot be null');
-        }
-        $this->container['current_price'] = $current_price;
-
-        return $this;
-    }
-
-    /**
-     * Gets last_valid_price
-     *
-     * @return \OpenAPI\Client\Model\BasePriceDTO|null
-     */
-    public function getLastValidPrice()
-    {
-        return $this->container['last_valid_price'];
-    }
-
-    /**
-     * Sets last_valid_price
-     *
-     * @param \OpenAPI\Client\Model\BasePriceDTO|null $last_valid_price last_valid_price
-     *
-     * @return self
-     */
-    public function setLastValidPrice($last_valid_price)
-    {
-        if (is_null($last_valid_price)) {
-            throw new \InvalidArgumentException('non-nullable last_valid_price cannot be null');
-        }
-        $this->container['last_valid_price'] = $last_valid_price;
 
         return $this;
     }

@@ -284,8 +284,8 @@ class UpdateOfferMappingsRequest implements ModelInterface, ArrayAccess, \JsonSe
         if ($this->container['offer_mappings'] === null) {
             $invalidProperties[] = "'offer_mappings' can't be null";
         }
-        if ((count($this->container['offer_mappings']) > 500)) {
-            $invalidProperties[] = "invalid value for 'offer_mappings', number of items must be less than or equal to 500.";
+        if ((count($this->container['offer_mappings']) > 100)) {
+            $invalidProperties[] = "invalid value for 'offer_mappings', number of items must be less than or equal to 100.";
         }
 
         if ((count($this->container['offer_mappings']) < 1)) {
@@ -320,7 +320,7 @@ class UpdateOfferMappingsRequest implements ModelInterface, ArrayAccess, \JsonSe
     /**
      * Sets offer_mappings
      *
-     * @param \OpenAPI\Client\Model\UpdateOfferMappingDTO[] $offer_mappings Список товаров, которые нужно добавить или обновить.  {% note warning \"Скоро мы уменьшим максимальное количество товаров в запросе\" %}  Уже сейчас не передавайте больше 100.  {% endnote %}   
+     * @param \OpenAPI\Client\Model\UpdateOfferMappingDTO[] $offer_mappings Список товаров, которые нужно добавить или обновить.
      *
      * @return self
      */
@@ -330,8 +330,8 @@ class UpdateOfferMappingsRequest implements ModelInterface, ArrayAccess, \JsonSe
             throw new \InvalidArgumentException('non-nullable offer_mappings cannot be null');
         }
 
-        if ((count($offer_mappings) > 500)) {
-            throw new \InvalidArgumentException('invalid value for $offer_mappings when calling UpdateOfferMappingsRequest., number of items must be less than or equal to 500.');
+        if ((count($offer_mappings) > 100)) {
+            throw new \InvalidArgumentException('invalid value for $offer_mappings when calling UpdateOfferMappingsRequest., number of items must be less than or equal to 100.');
         }
         if ((count($offer_mappings) < 1)) {
             throw new \InvalidArgumentException('invalid length for $offer_mappings when calling UpdateOfferMappingsRequest., number of items must be greater than or equal to 1.');

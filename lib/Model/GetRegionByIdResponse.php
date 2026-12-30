@@ -57,8 +57,7 @@ class GetRegionByIdResponse implements ModelInterface, ArrayAccess, \JsonSeriali
       * @var string[]
       */
     protected static $openAPITypes = [
-        'region' => '\OpenAPI\Client\Model\RegionDTO',
-        'regions' => '\OpenAPI\Client\Model\RegionDTO[]'
+        'region' => '\OpenAPI\Client\Model\RegionDTO'
     ];
 
     /**
@@ -69,8 +68,7 @@ class GetRegionByIdResponse implements ModelInterface, ArrayAccess, \JsonSeriali
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'region' => null,
-        'regions' => null
+        'region' => null
     ];
 
     /**
@@ -79,8 +77,7 @@ class GetRegionByIdResponse implements ModelInterface, ArrayAccess, \JsonSeriali
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'region' => false,
-        'regions' => true
+        'region' => false
     ];
 
     /**
@@ -169,8 +166,7 @@ class GetRegionByIdResponse implements ModelInterface, ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $attributeMap = [
-        'region' => 'region',
-        'regions' => 'regions'
+        'region' => 'region'
     ];
 
     /**
@@ -179,8 +175,7 @@ class GetRegionByIdResponse implements ModelInterface, ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $setters = [
-        'region' => 'setRegion',
-        'regions' => 'setRegions'
+        'region' => 'setRegion'
     ];
 
     /**
@@ -189,8 +184,7 @@ class GetRegionByIdResponse implements ModelInterface, ArrayAccess, \JsonSeriali
      * @var string[]
      */
     protected static $getters = [
-        'region' => 'getRegion',
-        'regions' => 'getRegions'
+        'region' => 'getRegion'
     ];
 
     /**
@@ -251,7 +245,6 @@ class GetRegionByIdResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     public function __construct(?array $data = null)
     {
         $this->setIfExists('region', $data ?? [], null);
-        $this->setIfExists('regions', $data ?? [], null);
     }
 
     /**
@@ -284,14 +277,6 @@ class GetRegionByIdResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         if ($this->container['region'] === null) {
             $invalidProperties[] = "'region' can't be null";
         }
-        if (!is_null($this->container['regions']) && (count($this->container['regions']) > 1)) {
-            $invalidProperties[] = "invalid value for 'regions', number of items must be less than or equal to 1.";
-        }
-
-        if (!is_null($this->container['regions']) && (count($this->container['regions']) < 1)) {
-            $invalidProperties[] = "invalid value for 'regions', number of items must be greater than or equal to 1.";
-        }
-
         return $invalidProperties;
     }
 
@@ -330,49 +315,6 @@ class GetRegionByIdResponse implements ModelInterface, ArrayAccess, \JsonSeriali
             throw new \InvalidArgumentException('non-nullable region cannot be null');
         }
         $this->container['region'] = $region;
-
-        return $this;
-    }
-
-    /**
-     * Gets regions
-     *
-     * @return \OpenAPI\Client\Model\RegionDTO[]|null
-     * @deprecated
-     */
-    public function getRegions()
-    {
-        return $this->container['regions'];
-    }
-
-    /**
-     * Sets regions
-     *
-     * @param \OpenAPI\Client\Model\RegionDTO[]|null $regions Регион доставки.  {% note warning %}  В массиве всегда возвращается один регион, используйте поле `region` вместо него.  {% endnote %}
-     *
-     * @return self
-     * @deprecated
-     */
-    public function setRegions($regions)
-    {
-        if (is_null($regions)) {
-            array_push($this->openAPINullablesSetToNull, 'regions');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('regions', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-
-        if (!is_null($regions) && (count($regions) > 1)) {
-            throw new \InvalidArgumentException('invalid value for $regions when calling GetRegionByIdResponse., number of items must be less than or equal to 1.');
-        }
-        if (!is_null($regions) && (count($regions) < 1)) {
-            throw new \InvalidArgumentException('invalid length for $regions when calling GetRegionByIdResponse., number of items must be greater than or equal to 1.');
-        }
-        $this->container['regions'] = $regions;
 
         return $this;
     }

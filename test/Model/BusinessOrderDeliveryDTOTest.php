@@ -116,15 +116,6 @@ class BusinessOrderDeliveryDTOTest extends TestCase
     }
 
     /**
-     * Test attribute "dates"
-     */
-    public function testPropertyDates()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "warehouse_id"
      */
     public function testPropertyWarehouseId()
@@ -137,6 +128,15 @@ class BusinessOrderDeliveryDTOTest extends TestCase
      * Test attribute "dispatch_type"
      */
     public function testPropertyDispatchType()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "dates"
+     */
+    public function testPropertyDates()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

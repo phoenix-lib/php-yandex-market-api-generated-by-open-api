@@ -60,8 +60,7 @@ class SkuBidRecommendationItemDTO implements ModelInterface, ArrayAccess, \JsonS
     protected static $openAPITypes = [
         'sku' => 'string',
         'bid' => 'int',
-        'bid_recommendations' => '\OpenAPI\Client\Model\BidRecommendationItemDTO[]',
-        'price_recommendations' => '\OpenAPI\Client\Model\PriceRecommendationItemDTO[]'
+        'bid_recommendations' => '\OpenAPI\Client\Model\BidRecommendationItemDTO[]'
     ];
 
     /**
@@ -74,8 +73,7 @@ class SkuBidRecommendationItemDTO implements ModelInterface, ArrayAccess, \JsonS
     protected static $openAPIFormats = [
         'sku' => null,
         'bid' => 'int32',
-        'bid_recommendations' => null,
-        'price_recommendations' => null
+        'bid_recommendations' => null
     ];
 
     /**
@@ -86,8 +84,7 @@ class SkuBidRecommendationItemDTO implements ModelInterface, ArrayAccess, \JsonS
     protected static array $openAPINullables = [
         'sku' => false,
         'bid' => false,
-        'bid_recommendations' => true,
-        'price_recommendations' => true
+        'bid_recommendations' => true
     ];
 
     /**
@@ -178,8 +175,7 @@ class SkuBidRecommendationItemDTO implements ModelInterface, ArrayAccess, \JsonS
     protected static $attributeMap = [
         'sku' => 'sku',
         'bid' => 'bid',
-        'bid_recommendations' => 'bidRecommendations',
-        'price_recommendations' => 'priceRecommendations'
+        'bid_recommendations' => 'bidRecommendations'
     ];
 
     /**
@@ -190,8 +186,7 @@ class SkuBidRecommendationItemDTO implements ModelInterface, ArrayAccess, \JsonS
     protected static $setters = [
         'sku' => 'setSku',
         'bid' => 'setBid',
-        'bid_recommendations' => 'setBidRecommendations',
-        'price_recommendations' => 'setPriceRecommendations'
+        'bid_recommendations' => 'setBidRecommendations'
     ];
 
     /**
@@ -202,8 +197,7 @@ class SkuBidRecommendationItemDTO implements ModelInterface, ArrayAccess, \JsonS
     protected static $getters = [
         'sku' => 'getSku',
         'bid' => 'getBid',
-        'bid_recommendations' => 'getBidRecommendations',
-        'price_recommendations' => 'getPriceRecommendations'
+        'bid_recommendations' => 'getBidRecommendations'
     ];
 
     /**
@@ -266,7 +260,6 @@ class SkuBidRecommendationItemDTO implements ModelInterface, ArrayAccess, \JsonS
         $this->setIfExists('sku', $data ?? [], null);
         $this->setIfExists('bid', $data ?? [], null);
         $this->setIfExists('bid_recommendations', $data ?? [], null);
-        $this->setIfExists('price_recommendations', $data ?? [], null);
     }
 
     /**
@@ -324,10 +317,6 @@ class SkuBidRecommendationItemDTO implements ModelInterface, ArrayAccess, \JsonS
 
         if (!is_null($this->container['bid_recommendations']) && (count($this->container['bid_recommendations']) < 1)) {
             $invalidProperties[] = "invalid value for 'bid_recommendations', number of items must be greater than or equal to 1.";
-        }
-
-        if (!is_null($this->container['price_recommendations']) && (count($this->container['price_recommendations']) < 1)) {
-            $invalidProperties[] = "invalid value for 'price_recommendations', number of items must be greater than or equal to 1.";
         }
 
         return $invalidProperties;
@@ -452,47 +441,6 @@ class SkuBidRecommendationItemDTO implements ModelInterface, ArrayAccess, \JsonS
             throw new \InvalidArgumentException('invalid length for $bid_recommendations when calling SkuBidRecommendationItemDTO., number of items must be greater than or equal to 1.');
         }
         $this->container['bid_recommendations'] = $bid_recommendations;
-
-        return $this;
-    }
-
-    /**
-     * Gets price_recommendations
-     *
-     * @return \OpenAPI\Client\Model\PriceRecommendationItemDTO[]|null
-     * @deprecated
-     */
-    public function getPriceRecommendations()
-    {
-        return $this->container['price_recommendations'];
-    }
-
-    /**
-     * Sets price_recommendations
-     *
-     * @param \OpenAPI\Client\Model\PriceRecommendationItemDTO[]|null $price_recommendations Рекомендованные цены.
-     *
-     * @return self
-     * @deprecated
-     */
-    public function setPriceRecommendations($price_recommendations)
-    {
-        if (is_null($price_recommendations)) {
-            array_push($this->openAPINullablesSetToNull, 'price_recommendations');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('price_recommendations', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-
-
-        if (!is_null($price_recommendations) && (count($price_recommendations) < 1)) {
-            throw new \InvalidArgumentException('invalid length for $price_recommendations when calling SkuBidRecommendationItemDTO., number of items must be greater than or equal to 1.');
-        }
-        $this->container['price_recommendations'] = $price_recommendations;
 
         return $this;
     }

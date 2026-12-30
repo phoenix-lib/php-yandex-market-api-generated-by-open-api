@@ -105,13 +105,4 @@ class SkuBidRecommendationItemDTOTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
-
-    /**
-     * Test attribute "price_recommendations"
-     */
-    public function testPropertyPriceRecommendations()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
 }

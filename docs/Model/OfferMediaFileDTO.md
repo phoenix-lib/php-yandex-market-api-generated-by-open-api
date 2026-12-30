@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **url** | **string** |  | [optional]
+**market_url** | **string** |  | [optional]
 **title** | **string** | Название медиафайла. | [optional]
 **upload_state** | [**\OpenAPI\Client\Model\MediaFileUploadStateType**](MediaFileUploadStateType.md) |  | [optional]
 

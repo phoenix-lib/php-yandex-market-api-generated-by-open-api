@@ -107,15 +107,6 @@ class OrderDeliveryDTOTest extends TestCase
     }
 
     /**
-     * Test attribute "dates"
-     */
-    public function testPropertyDates()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "delivery_service_id"
      */
     public function testPropertyDeliveryServiceId()
@@ -146,6 +137,15 @@ class OrderDeliveryDTOTest extends TestCase
      * Test attribute "courier"
      */
     public function testPropertyCourier()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "dates"
+     */
+    public function testPropertyDates()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

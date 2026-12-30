@@ -59,6 +59,7 @@ class OfferMediaFileDTO implements ModelInterface, ArrayAccess, \JsonSerializabl
       */
     protected static $openAPITypes = [
         'url' => 'string',
+        'market_url' => 'string',
         'title' => 'string',
         'upload_state' => '\OpenAPI\Client\Model\MediaFileUploadStateType'
     ];
@@ -72,6 +73,7 @@ class OfferMediaFileDTO implements ModelInterface, ArrayAccess, \JsonSerializabl
       */
     protected static $openAPIFormats = [
         'url' => null,
+        'market_url' => null,
         'title' => null,
         'upload_state' => null
     ];
@@ -83,6 +85,7 @@ class OfferMediaFileDTO implements ModelInterface, ArrayAccess, \JsonSerializabl
       */
     protected static array $openAPINullables = [
         'url' => false,
+        'market_url' => false,
         'title' => false,
         'upload_state' => false
     ];
@@ -174,6 +177,7 @@ class OfferMediaFileDTO implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $attributeMap = [
         'url' => 'url',
+        'market_url' => 'marketUrl',
         'title' => 'title',
         'upload_state' => 'uploadState'
     ];
@@ -185,6 +189,7 @@ class OfferMediaFileDTO implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $setters = [
         'url' => 'setUrl',
+        'market_url' => 'setMarketUrl',
         'title' => 'setTitle',
         'upload_state' => 'setUploadState'
     ];
@@ -196,6 +201,7 @@ class OfferMediaFileDTO implements ModelInterface, ArrayAccess, \JsonSerializabl
      */
     protected static $getters = [
         'url' => 'getUrl',
+        'market_url' => 'getMarketUrl',
         'title' => 'getTitle',
         'upload_state' => 'getUploadState'
     ];
@@ -258,6 +264,7 @@ class OfferMediaFileDTO implements ModelInterface, ArrayAccess, \JsonSerializabl
     public function __construct(?array $data = null)
     {
         $this->setIfExists('url', $data ?? [], null);
+        $this->setIfExists('market_url', $data ?? [], null);
         $this->setIfExists('title', $data ?? [], null);
         $this->setIfExists('upload_state', $data ?? [], null);
     }
@@ -295,6 +302,14 @@ class OfferMediaFileDTO implements ModelInterface, ArrayAccess, \JsonSerializabl
 
         if (!is_null($this->container['url']) && (mb_strlen($this->container['url']) < 1)) {
             $invalidProperties[] = "invalid value for 'url', the character length must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['market_url']) && (mb_strlen($this->container['market_url']) > 2000)) {
+            $invalidProperties[] = "invalid value for 'market_url', the character length must be smaller than or equal to 2000.";
+        }
+
+        if (!is_null($this->container['market_url']) && (mb_strlen($this->container['market_url']) < 1)) {
+            $invalidProperties[] = "invalid value for 'market_url', the character length must be bigger than or equal to 1.";
         }
 
         return $invalidProperties;
@@ -342,6 +357,40 @@ class OfferMediaFileDTO implements ModelInterface, ArrayAccess, \JsonSerializabl
         }
 
         $this->container['url'] = $url;
+
+        return $this;
+    }
+
+    /**
+     * Gets market_url
+     *
+     * @return string|null
+     */
+    public function getMarketUrl()
+    {
+        return $this->container['market_url'];
+    }
+
+    /**
+     * Sets market_url
+     *
+     * @param string|null $market_url market_url
+     *
+     * @return self
+     */
+    public function setMarketUrl($market_url)
+    {
+        if (is_null($market_url)) {
+            throw new \InvalidArgumentException('non-nullable market_url cannot be null');
+        }
+        if ((mb_strlen($market_url) > 2000)) {
+            throw new \InvalidArgumentException('invalid length for $market_url when calling OfferMediaFileDTO., must be smaller than or equal to 2000.');
+        }
+        if ((mb_strlen($market_url) < 1)) {
+            throw new \InvalidArgumentException('invalid length for $market_url when calling OfferMediaFileDTO., must be bigger than or equal to 1.');
+        }
+
+        $this->container['market_url'] = $market_url;
 
         return $this;
     }

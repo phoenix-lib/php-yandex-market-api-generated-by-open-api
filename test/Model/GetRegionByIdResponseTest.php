@@ -87,13 +87,4 @@ class GetRegionByIdResponseTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
-
-    /**
-     * Test attribute "regions"
-     */
-    public function testPropertyRegions()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
 }

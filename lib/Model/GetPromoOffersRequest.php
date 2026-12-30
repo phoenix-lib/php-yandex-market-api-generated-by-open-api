@@ -59,7 +59,6 @@ class GetPromoOffersRequest implements ModelInterface, ArrayAccess, \JsonSeriali
       */
     protected static $openAPITypes = [
         'promo_id' => 'string',
-        'status_type' => '\OpenAPI\Client\Model\PromoOfferParticipationStatusFilterType',
         'statuses' => '\OpenAPI\Client\Model\PromoOfferParticipationStatusMultiFilterType[]'
     ];
 
@@ -72,7 +71,6 @@ class GetPromoOffersRequest implements ModelInterface, ArrayAccess, \JsonSeriali
       */
     protected static $openAPIFormats = [
         'promo_id' => null,
-        'status_type' => null,
         'statuses' => null
     ];
 
@@ -83,7 +81,6 @@ class GetPromoOffersRequest implements ModelInterface, ArrayAccess, \JsonSeriali
       */
     protected static array $openAPINullables = [
         'promo_id' => false,
-        'status_type' => false,
         'statuses' => true
     ];
 
@@ -174,7 +171,6 @@ class GetPromoOffersRequest implements ModelInterface, ArrayAccess, \JsonSeriali
      */
     protected static $attributeMap = [
         'promo_id' => 'promoId',
-        'status_type' => 'statusType',
         'statuses' => 'statuses'
     ];
 
@@ -185,7 +181,6 @@ class GetPromoOffersRequest implements ModelInterface, ArrayAccess, \JsonSeriali
      */
     protected static $setters = [
         'promo_id' => 'setPromoId',
-        'status_type' => 'setStatusType',
         'statuses' => 'setStatuses'
     ];
 
@@ -196,7 +191,6 @@ class GetPromoOffersRequest implements ModelInterface, ArrayAccess, \JsonSeriali
      */
     protected static $getters = [
         'promo_id' => 'getPromoId',
-        'status_type' => 'getStatusType',
         'statuses' => 'getStatuses'
     ];
 
@@ -258,7 +252,6 @@ class GetPromoOffersRequest implements ModelInterface, ArrayAccess, \JsonSeriali
     public function __construct(?array $data = null)
     {
         $this->setIfExists('promo_id', $data ?? [], null);
-        $this->setIfExists('status_type', $data ?? [], null);
         $this->setIfExists('statuses', $data ?? [], null);
     }
 
@@ -334,33 +327,6 @@ class GetPromoOffersRequest implements ModelInterface, ArrayAccess, \JsonSeriali
             throw new \InvalidArgumentException('non-nullable promo_id cannot be null');
         }
         $this->container['promo_id'] = $promo_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets status_type
-     *
-     * @return \OpenAPI\Client\Model\PromoOfferParticipationStatusFilterType|null
-     */
-    public function getStatusType()
-    {
-        return $this->container['status_type'];
-    }
-
-    /**
-     * Sets status_type
-     *
-     * @param \OpenAPI\Client\Model\PromoOfferParticipationStatusFilterType|null $status_type status_type
-     *
-     * @return self
-     */
-    public function setStatusType($status_type)
-    {
-        if (is_null($status_type)) {
-            throw new \InvalidArgumentException('non-nullable status_type cannot be null');
-        }
-        $this->container['status_type'] = $status_type;
 
         return $this;
     }

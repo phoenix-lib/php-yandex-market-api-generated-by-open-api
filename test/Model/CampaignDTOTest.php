@@ -98,15 +98,6 @@ class CampaignDTOTest extends TestCase
     }
 
     /**
-     * Test attribute "client_id"
-     */
-    public function testPropertyClientId()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "business"
      */
     public function testPropertyBusiness()

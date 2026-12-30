@@ -89,24 +89,6 @@ class QuarantineOfferDTOTest extends TestCase
     }
 
     /**
-     * Test attribute "current_price"
-     */
-    public function testPropertyCurrentPrice()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
-     * Test attribute "last_valid_price"
-     */
-    public function testPropertyLastValidPrice()
-    {
-        // TODO: implement
-        self::markTestIncomplete('Not implemented');
-    }
-
-    /**
      * Test attribute "verdicts"
      */
     public function testPropertyVerdicts()
